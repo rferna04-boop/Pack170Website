@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Pinewood Derby 2027 Race Kiosk & License Station | Pack 170</title>
+  <meta name="description" content="Race-day check-in, live photo booth, official driver license generation, and 8-up sheet printing for Cub Scout Pack 170 Pinewood Derby 2027." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pack: {
+              navy: '#15446B',
+              dark: '#0B253A',
+              gold: '#E8A72B',
+              orange: '#DF6B26',
+              teal: '#007A8A',
+              green: '#267B44',
+              cream: '#FAF6EE',
+              paper: '#FFFFFF',
+              border: '#E2D9C8'
+            },
+            pastel: {
+              mint: '#D8F3E5',
+              'mint-dark': '#1F7A4D',
+              peach: '#FEE9D7',
+              'peach-dark': '#C85A1B',
+              gold: '#FEF3D6',
+              'gold-dark': '#B37D12',
+              sky: '#DCF0FA',
+              'sky-dark': '#026E86'
+            }
+          },
+          fontFamily: {
+            heading: ['Outfit', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          boxShadow: {
+            'bento': '0 4px 25px -4px rgba(11, 37, 58, 0.05), 0 2px 10px -2px rgba(11, 37, 58, 0.02)',
+            'bento-hover': '0 12px 35px -4px rgba(11, 37, 58, 0.1), 0 4px 15px -2px rgba(11, 37, 58, 0.05)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 8-Up Sheet Print Specifications for US Letter (8.5in x 11in) */
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 0.35in;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print, header, nav, footer, #kiosk-ui-container, .modal-backdrop {
+        display: none !important;
+      }
+      #print-sheet-container {
+        display: block !important;
+        visibility: visible !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .print-page {
+        display: grid !important;
+        grid-template-columns: repeat(2, 3.75in) !important;
+        grid-template-rows: repeat(4, 2.44in) !important;
+        column-gap: 0.3in !important;
+        row-gap: 0.16in !important;
+        justify-content: center !important;
+        align-content: start !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        box-sizing: border-box !important;
+        padding-top: 0.05in !important;
+      }
+      .print-card-wrapper {
+        width: 3.75in !important;
+        height: 2.44in !important;
+        border: 1px dashed #cbd5e1 !important;
+        border-radius: 8px !important;
+        overflow: hidden !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+        page-break-inside: avoid !important;
+      }
+      .print-card-wrapper img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: contain !important;
+        display: block !important;
+      }
+    }
+
+    @media screen {
+      #print-sheet-container {
+        display: none;
+      }
+    }
+
+    /* Video mirror effect when using front camera */
+    .mirror-camera {
+      transform: scaleX(-1);
+    }
+  </style>
+</head>
+<body class="bg-pack-cream text-pack-dark min-h-screen font-sans antialiased flex flex-col selection:bg-pack-gold selection:text-pack-dark">
+
+  <!-- Screen UI Wrapper -->
+  <div id="kiosk-ui-container" class="flex flex-col min-h-screen">
+
+    <!-- Top Status & Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-pack-border/70 py-3 px-4 sm:px-6 shadow-sm no-print">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        
+        <!-- Brand & Station Title -->
+        <div class="flex items-center gap-3">
+          <a href="index.html" class="flex items-center gap-2 group">
+            <div class="w-9 h-9 rounded-xl bg-pack-navy text-pack-gold flex items-center justify-center font-heading font-black text-sm group-hover:scale-105 transition-transform shadow-sm">
+              170
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-heading font-bold text-base text-pack-dark leading-tight">Pack 170 Race Kiosk</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider bg-pack-navy text-white px-2 py-0.5 rounded-md">2027</span>
+              </div>
+              <span class="text-xs text-gray-500 font-medium">Driver License & Inspection Station</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Sync Status & Connectivity Indicators -->
+        <div class="flex items-center gap-2 sm:gap-4 text-xs">
+          <!-- Connection Status Badge -->
+          <div id="sync-status-badge" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-pastel-mint text-pack-green font-semibold border border-pack-green/20">
+            <span class="w-2 h-2 rounded-full bg-pack-green animate-pulse"></span>
+            <span id="sync-status-text">Connected</span>
+          </div>
+
+          <!-- Roster Count Badge -->
+          <span id="roster-count-badge" class="hidden sm:inline-block px-3 py-1.5 rounded-full bg-gray-100 text-gray-700 font-semibold border border-gray-200">
+            <span id="roster-count">0</span> Scouts Registered
+          </span>
+
+          <!-- Manual Sync Button -->
+          <button
+            type="button"
+            id="refresh-roster-btn"
+            title="Refresh Roster from Google Sheet"
+            class="p-2 rounded-xl border border-gray-200 text-gray-600 hover:text-pack-navy hover:bg-gray-100 active:scale-95 transition cursor-pointer flex items-center gap-1"
+          >
+            <svg id="refresh-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <span class="hidden md:inline font-semibold">Sync</span>
+          </button>
+
+          <!-- Pre-Registration Link -->
+          <a
+            href="derby-register.html"
+            target="_blank"
+            class="px-3 py-1.5 rounded-full bg-pastel-gold text-pack-dark hover:bg-pack-gold/30 font-bold border border-pack-gold/40 transition flex items-center gap-1"
+          >
+            <svg class="w-3.5 h-3.5 text-pack-gold-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            <span>Pre-Register Form</span>
+          </a>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Main Kiosk Layout -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 py-6 w-full space-y-6">
+
+      <!-- Top Alert / Notice (Hidden by default) -->
+      <div id="kiosk-alert" class="hidden p-4 rounded-2xl border text-sm flex items-center justify-between gap-3 shadow-sm transition">
+        <div class="flex items-center gap-2">
+          <span id="kiosk-alert-icon" class="text-lg">ℹ️</span>
+          <span id="kiosk-alert-text" class="font-medium">Notification message</span>
+        </div>
+        <button type="button" id="kiosk-alert-close" class="text-gray-400 hover:text-gray-700 font-bold text-lg px-2">✕</button>
+      </div>
+
+      <!-- Two-Column Interactive Station Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left / Action Column: Scout Selection & Camera Station -->
+        <div class="lg:col-span-7 space-y-6">
+
+          <!-- Card 1: Scout Selection & Walk-In Toggle -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-bento border border-pack-border/60 space-y-4">
+            
+            <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-pack-navy text-pack-gold flex items-center justify-center font-bold text-xs">1</span>
+                <h2 class="text-lg font-heading font-bold text-pack-dark">Select Cub Scout Racer</h2>
+              </div>
+              
+              <!-- Walk-In Racer Toggle -->
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                <input type="checkbox" id="walk-in-toggle" class="sr-only peer" />
+                <div class="w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-pack-orange relative"></div>
+                <span class="text-xs font-bold text-gray-700 peer-checked:text-pack-orange transition-colors">Walk-In Racer</span>
+              </label>
+            </div>
+
+            <!-- Pre-Registered Search Bar (Visible when walk-in is false) -->
+            <div id="roster-search-section" class="space-y-3">
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </span>
+                <input
+                  type="text"
+                  id="scout-search-input"
+                  placeholder="Type name, Den (Wolf, Bear...), or Car #..."
+                  autocomplete="off"
+                  class="w-full pl-10 pr-10 py-3 rounded-2xl border border-gray-300 text-sm sm:text-base text-pack-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pack-navy focus:border-transparent transition"
+                />
+                <button
+                  type="button"
+                  id="clear-search-btn"
+                  class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-gray-400 hover:text-gray-600 cursor-pointer"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <!-- Filterable Scout List Dropdown -->
+              <div
+                id="scout-search-results"
+                class="max-h-56 overflow-y-auto divide-y divide-gray-100 rounded-2xl border border-gray-200 bg-white shadow-inner"
+              >
+                <!-- Populated dynamically by JS -->
+                <div class="p-4 text-center text-xs text-gray-400">Loading roster...</div>
+              </div>
+            </div>
+
+            <!-- Walk-In Manual Form (Visible when walk-in is toggled ON) -->
+            <div id="walk-in-section" class="hidden space-y-4 pt-1 animate-fadeIn">
+              <div class="p-3 rounded-xl bg-pastel-peach/50 border border-pack-orange/20 text-xs text-pack-orange-dark font-medium flex items-center gap-2">
+                <span>⚠️</span>
+                <span>Walk-In Mode: Enter racer info to assign car number and register on-the-spot.</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 uppercase mb-1">First Name *</label>
+                  <input type="text" id="walk-in-first-name" placeholder="First Name" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-pack-navy focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Last Name *</label>
+                  <input type="text" id="walk-in-last-name" placeholder="Last Name" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-pack-navy focus:outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Den / Rank *</label>
+                  <select id="walk-in-den" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm bg-white focus:ring-2 focus:ring-pack-navy focus:outline-none">
+                    <option value="Lion">Lion</option>
+                    <option value="Tiger">Tiger</option>
+                    <option value="Wolf">Wolf</option>
+                    <option value="Bear">Bear</option>
+                    <option value="Webelos">Webelos</option>
+                    <option value="Arrow of Light">Arrow of Light</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Car Number</label>
+                  <input type="number" id="walk-in-car-no" placeholder="Auto" min="1" max="999" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-pack-navy focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Car Name</label>
+                  <input type="text" id="walk-in-car-name" placeholder="e.g. Speedster" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-pack-navy focus:outline-none" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Selected Scout Summary Pill -->
+            <div id="active-scout-pill" class="hidden p-3.5 rounded-2xl bg-pastel-sky/60 border border-pack-navy/20 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-pack-navy text-white flex items-center justify-center font-heading font-black text-sm">
+                  <span id="pill-car-number">#--</span>
+                </div>
+                <div>
+                  <div class="font-heading font-bold text-pack-dark text-sm leading-tight" id="pill-scout-name">No Scout Selected</div>
+                  <div class="text-xs text-gray-600 flex items-center gap-2 mt-0.5">
+                    <span id="pill-scout-den" class="font-semibold text-pack-teal">Den</span>
+                    <span>•</span>
+                    <span id="pill-scout-id" class="font-mono text-gray-500">PD170-2027-XXX</span>
+                  </div>
+                </div>
+              </div>
+              <span id="pill-status-tag" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-yellow-100 text-yellow-800 border border-yellow-300">
+                Not Checked In
+              </span>
+            </div>
+
+          </div>
+
+          <!-- Card 2: Scale Inspection & Official Weight -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-bento border border-pack-border/60 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-pack-navy text-pack-gold flex items-center justify-center font-bold text-xs">2</span>
+                <h2 class="text-lg font-heading font-bold text-pack-dark">Car Inspection & Weight</h2>
+              </div>
+              <span class="text-xs text-gray-500 font-semibold">Max 5.00 oz</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+              <div>
+                <label for="official-weight" class="block text-xs font-bold text-gray-700 uppercase mb-1">
+                  Official Weight (Ounces)
+                </label>
+                <div class="relative">
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    max="10"
+                    id="official-weight"
+                    placeholder="e.g. 4.98"
+                    class="w-full pl-3.5 pr-12 py-2.5 rounded-xl border border-gray-300 text-base font-bold text-pack-dark focus:outline-none focus:ring-2 focus:ring-pack-navy"
+                  />
+                  <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-xs font-bold text-gray-400 pointer-events-none">
+                    oz
+                  </span>
+                </div>
+              </div>
+
+              <!-- Pass / Fail Badge -->
+              <div class="pt-2 sm:pt-5">
+                <div id="weight-indicator" class="p-2.5 rounded-xl bg-gray-100 text-gray-600 text-xs font-bold flex items-center justify-center gap-2 border border-gray-200">
+                  <span>⚖️ Enter weight to verify</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Photo Booth & Camera Station -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-bento border border-pack-border/60 space-y-4">
+            
+            <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-pack-navy text-pack-gold flex items-center justify-center font-bold text-xs">3</span>
+                <h2 class="text-lg font-heading font-bold text-pack-dark">Photo Booth Station</h2>
+              </div>
+              
+              <!-- Camera Switcher (Front/Rear) -->
+              <button
+                type="button"
+                id="switch-camera-btn"
+                title="Switch between front and back camera"
+                class="text-xs font-bold text-pack-navy bg-pastel-sky hover:bg-pastel-sky-dark/20 px-3 py-1.5 rounded-xl border border-pack-navy/20 transition flex items-center gap-1 cursor-pointer"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                <span>Flip Cam</span>
+              </button>
+            </div>
+
+            <!-- Viewfinder Area -->
+            <div class="relative w-full aspect-[4/3] sm:aspect-[16/9] bg-pack-dark rounded-2xl overflow-hidden flex items-center justify-center shadow-inner">
+              
+              <!-- Video Stream Element -->
+              <video
+                id="camera-video"
+                autoplay
+                playsinline
+                muted
+                class="w-full h-full object-cover mirror-camera"
+              ></video>
+
+              <!-- Photo Canvas (Hidden offscreen or shown when snapped) -->
+              <img
+                id="snapped-photo-preview"
+                class="hidden absolute inset-0 w-full h-full object-contain bg-pack-dark z-10"
+                alt="Snapped Racer Portrait"
+              />
+
+              <!-- Overlay Framing Guide (Guides portrait headshot alignment) -->
+              <div id="camera-overlay-guide" class="absolute inset-0 pointer-events-none flex flex-col items-center justify-center z-5">
+                <div class="w-44 h-56 border-2 border-dashed border-white/80 rounded-2xl shadow-lg relative flex items-center justify-center bg-black/10">
+                  <span class="text-[10px] text-white/90 font-bold uppercase tracking-wider bg-black/40 px-2 py-0.5 rounded-full absolute top-2">
+                    Frame Face Here
+                  </span>
+                  <!-- Subtle bust silhouette outline -->
+                  <div class="w-20 h-20 rounded-full border border-white/30 mb-8"></div>
+                </div>
+                <span class="text-[11px] text-white/80 mt-2 font-medium bg-black/50 px-2 py-0.5 rounded-md">
+                  Keep Scout smiling & centered
+                </span>
+              </div>
+
+              <!-- Camera Unavailable Fallback State -->
+              <div id="camera-fallback" class="hidden absolute inset-0 bg-gray-900 text-white p-6 flex flex-col items-center justify-center text-center space-y-3 z-20">
+                <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-xl">📷</div>
+                <div class="space-y-1">
+                  <h4 class="font-heading font-bold text-sm">Live Camera Not Active</h4>
+                  <p class="text-xs text-gray-300 max-w-xs">
+                    Camera permissions may be blocked or unavailable. You can upload or snap a photo directly from your iPad library.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  id="trigger-file-upload-btn"
+                  class="px-4 py-2 bg-pack-navy text-white rounded-xl text-xs font-bold hover:bg-pack-dark transition"
+                >
+                  Choose or Take Photo File
+                </button>
+              </div>
+
+            </div>
+
+            <!-- Hidden File Input for fallback or camera file capture -->
+            <input type="file" id="photo-file-input" accept="image/*" capture="user" class="hidden" />
+
+            <!-- Camera Action Buttons -->
+            <div class="flex items-center gap-3 pt-1">
+              <!-- Snap Photo Button -->
+              <button
+                type="button"
+                id="snap-photo-btn"
+                class="flex-1 min-h-[48px] py-2.5 px-4 rounded-xl bg-pack-navy hover:bg-pack-dark text-white font-heading font-bold text-sm shadow transition flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+              >
+                <svg class="w-5 h-5 text-pack-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span>Snap License Photo</span>
+              </button>
+
+              <!-- Retake Button (shown after snapping) -->
+              <button
+                type="button"
+                id="retake-photo-btn"
+                class="hidden py-2.5 px-4 rounded-xl border border-gray-300 text-gray-700 hover:bg-gray-100 font-bold text-xs transition cursor-pointer"
+              >
+                Retake
+              </button>
+
+              <!-- Upload File Button -->
+              <button
+                type="button"
+                id="upload-photo-btn"
+                title="Select photo from library"
+                class="py-2.5 px-3 rounded-xl border border-gray-300 hover:bg-gray-100 text-gray-700 text-xs font-bold transition flex items-center gap-1 cursor-pointer"
+              >
+                <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                <span class="hidden sm:inline">Upload</span>
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Right / Preview & Queue Column -->
+        <div class="lg:col-span-5 space-y-6">
+
+          <!-- Card 4: Live License Preview & Check-In Action -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-bento border border-pack-border/60 space-y-4">
+            
+            <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-pack-navy text-pack-gold flex items-center justify-center font-bold text-xs">4</span>
+                <h2 class="text-lg font-heading font-bold text-pack-dark">Driver License Preview</h2>
+              </div>
+              <span class="text-xs font-bold text-pack-teal bg-pastel-sky px-2.5 py-1 rounded-full">
+                High-DPI
+              </span>
+            </div>
+
+            <!-- License Card Rendering Container -->
+            <div class="relative w-full rounded-2xl overflow-hidden border-2 border-pack-navy/20 shadow-md bg-white">
+              
+              <!-- Interactive Live Canvas (Hidden, used to generate high-DPI output) -->
+              <canvas id="license-canvas" width="2048" height="1330" class="hidden"></canvas>
+
+              <!-- Live High-Res Image Display -->
+              <img
+                id="license-preview-img"
+                src="./assets/derby-dl-template.jpg"
+                alt="Pack 170 Official Derby Driver License Preview"
+                class="w-full h-auto block"
+              />
+
+              <!-- Loading spinner overlay while generating -->
+              <div id="license-generating-overlay" class="hidden absolute inset-0 bg-white/70 backdrop-blur-sm flex items-center justify-center gap-2">
+                <svg class="animate-spin h-6 w-6 text-pack-navy" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                <span class="text-xs font-bold text-pack-navy">Rendering License...</span>
+              </div>
+            </div>
+
+            <!-- Main Check-In & Queue Action Button -->
+            <div class="pt-2 space-y-2">
+              <button
+                type="button"
+                id="checkin-and-queue-btn"
+                class="w-full min-h-[50px] py-3 px-6 rounded-2xl bg-pack-green hover:bg-green-700 text-white font-heading font-bold text-base shadow-lg hover:shadow-xl active:scale-98 transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
+              >
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                <span id="checkin-btn-text">Check In & Add to Print Queue</span>
+              </button>
+
+              <button
+                type="button"
+                id="direct-download-license-btn"
+                class="w-full py-2.5 px-4 rounded-xl border border-gray-300 hover:bg-gray-50 text-gray-700 font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <span>Save Individual License Image (PNG)</span>
+              </button>
+            </div>
+
+          </div>
+
+          <!-- Card 5: 8-Up Print Sheet Queue Manager -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-bento border border-pack-border/60 space-y-4">
+            
+            <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+              <div>
+                <h3 class="text-base font-heading font-bold text-pack-dark">8-Up Print Queue</h3>
+                <p class="text-xs text-gray-500">Queued for 8.5" × 11" AirPrint sheet</p>
+              </div>
+
+              <!-- Queue Count Pill -->
+              <span id="queue-count-badge" class="px-3 py-1 rounded-full bg-pastel-gold text-pack-gold-dark font-bold text-xs">
+                0 / 8 on sheet
+              </span>
+            </div>
+
+            <!-- Queue Thumbnails Grid -->
+            <div id="queue-thumbnails-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 min-h-[80px] p-2 rounded-2xl bg-gray-50 border border-gray-200">
+              <div id="empty-queue-msg" class="col-span-full py-6 text-center text-xs text-gray-400">
+                No licenses queued yet.<br />Check in a racer to add to the sheet.
+              </div>
+            </div>
+
+            <!-- Print Actions -->
+            <div class="flex items-center gap-2 pt-2">
+              <button
+                type="button"
+                id="print-sheet-btn"
+                disabled
+                class="flex-1 py-3 px-4 rounded-xl bg-pack-navy hover:bg-pack-dark disabled:bg-gray-300 text-white font-heading font-bold text-sm shadow transition flex items-center justify-center gap-2 cursor-pointer disabled:pointer-events-none"
+              >
+                <svg class="w-4 h-4 text-pack-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                <span>Print Sheets (<span id="print-sheet-count">0</span>)</span>
+              </button>
+
+              <button
+                type="button"
+                id="clear-queue-btn"
+                disabled
+                class="py-3 px-3 rounded-xl border border-gray-300 hover:bg-red-50 hover:text-red-600 disabled:opacity-40 text-gray-600 text-xs font-bold transition cursor-pointer disabled:pointer-events-none"
+                title="Clear current print queue"
+              >
+                Clear
+              </button>
+            </div>
+
+            <div class="text-[11px] text-gray-400 text-center">
+              Standard 8.5" × 11" Cardstock • 2 cols × 4 rows • Cut lines included
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto border-t border-pack-border/60 bg-white py-4 px-4 text-xs text-gray-500 no-print">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+        <span>Pack 170 Pinewood Derby 2027 • Station Operator Console</span>
+        <div class="flex items-center gap-4">
+          <a href="derby-register.html" class="hover:text-pack-navy">Pre-Registration</a>
+          <a href="portal.html" class="hover:text-pack-navy">Member Portal</a>
+          <a href="index.html" class="hover:text-pack-navy">Pack 170 Home</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- 8-Up Sheet Print Output Container (Only visible during @media print) -->
+  <div id="print-sheet-container" class="print-sheet-container">
+    <!-- Pages of 8 cards injected here dynamically before window.print() -->
+  </div>
+
+  <!-- Core Kiosk Script -->
+  <script>
+    (function() {
+      const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxMsbLrl17Hu_H_AoN2vIb46NSL65RAU6nO_EZmfdgLz3XFtypDgn7ucK2xV_C3ji-0gw/exec';
+      const TEMPLATE_SRC = './assets/derby-dl-template.jpg';
+      const ROSTER_STORAGE_KEY = 'p170_derby_roster_2027';
+      const QUEUE_STORAGE_KEY = 'p170_derby_print_queue_2027';
+
+      // Application State
+      let roster = [];
+      let selectedScout = null;
+      let activePhoto = null; // Image or ImageBitmap
+      let printQueue = [];
+      let currentFacingMode = 'user'; // 'user' (front) or 'environment' (rear)
+      let mediaStream = null;
+      let templateImage = null;
+
+      // DOM Elements
+      const syncStatusBadge = document.getElementById('sync-status-badge');
+      const syncStatusText = document.getElementById('sync-status-text');
+      const rosterCountElem = document.getElementById('roster-count');
+      const rosterCountBadge = document.getElementById('roster-count-badge');
+      const refreshRosterBtn = document.getElementById('refresh-roster-btn');
+      const refreshIcon = document.getElementById('refresh-icon');
+
+      const walkInToggle = document.getElementById('walk-in-toggle');
+      const rosterSearchSection = document.getElementById('roster-search-section');
+      const walkInSection = document.getElementById('walk-in-section');
+      const scoutSearchInput = document.getElementById('scout-search-input');
+      const scoutSearchResults = document.getElementById('scout-search-results');
+      const clearSearchBtn = document.getElementById('clear-search-btn');
+
+      const walkInFirstName = document.getElementById('walk-in-first-name');
+      const walkInLastName = document.getElementById('walk-in-last-name');
+      const walkInDen = document.getElementById('walk-in-den');
+      const walkInCarNo = document.getElementById('walk-in-car-no');
+      const walkInCarName = document.getElementById('walk-in-car-name');
+
+      const activeScoutPill = document.getElementById('active-scout-pill');
+      const pillCarNumber = document.getElementById('pill-car-number');
+      const pillScoutName = document.getElementById('pill-scout-name');
+      const pillScoutDen = document.getElementById('pill-scout-den');
+      const pillScoutId = document.getElementById('pill-scout-id');
+      const pillStatusTag = document.getElementById('pill-status-tag');
+
+      const officialWeightInput = document.getElementById('official-weight');
+      const weightIndicator = document.getElementById('weight-indicator');
+
+      const cameraVideo = document.getElementById('camera-video');
+      const cameraOverlayGuide = document.getElementById('camera-overlay-guide');
+      const cameraFallback = document.getElementById('camera-fallback');
+      const snappedPhotoPreview = document.getElementById('snapped-photo-preview');
+      const snapPhotoBtn = document.getElementById('snap-photo-btn');
+      const retakePhotoBtn = document.getElementById('retake-photo-btn');
+      const uploadPhotoBtn = document.getElementById('upload-photo-btn');
+      const triggerFileUploadBtn = document.getElementById('trigger-file-upload-btn');
+      const photoFileInput = document.getElementById('photo-file-input');
+      const switchCameraBtn = document.getElementById('switch-camera-btn');
+
+      const licenseCanvas = document.getElementById('license-canvas');
+      const licensePreviewImg = document.getElementById('license-preview-img');
+      const licenseGeneratingOverlay = document.getElementById('license-generating-overlay');
+      const checkinAndQueueBtn = document.getElementById('checkin-and-queue-btn');
+      const checkinBtnText = document.getElementById('checkin-btn-text');
+      const directDownloadLicenseBtn = document.getElementById('direct-download-license-btn');
+
+      const queueThumbnailsGrid = document.getElementById('queue-thumbnails-grid');
+      const queueCountBadge = document.getElementById('queue-count-badge');
+      const printSheetBtn = document.getElementById('print-sheet-btn');
+      const printSheetCount = document.getElementById('print-sheet-count');
+      const clearQueueBtn = document.getElementById('clear-queue-btn');
+      const printSheetContainer = document.getElementById('print-sheet-container');
+
+      const kioskAlert = document.getElementById('kiosk-alert');
+      const kioskAlertIcon = document.getElementById('kiosk-alert-icon');
+      const kioskAlertText = document.getElementById('kiosk-alert-text');
+      const kioskAlertClose = document.getElementById('kiosk-alert-close');
+
+      // -------------------------------------------------------------
+      // 1. INITIALIZATION & ROSTER FETCHING
+      // -------------------------------------------------------------
+      async function init() {
+        // Load cached print queue from sessionStorage
+        try {
+          const cachedQueue = sessionStorage.getItem(QUEUE_STORAGE_KEY);
+          if (cachedQueue) {
+            printQueue = JSON.parse(cachedQueue);
+            renderPrintQueue();
+          }
+        } catch (e) {
+          console.warn('Queue storage error', e);
+        }
+
+        // Preload template image
+        templateImage = new Image();
+        templateImage.crossOrigin = 'anonymous';
+        templateImage.src = TEMPLATE_SRC;
+        templateImage.onload = () => {
+          renderCanvas();
+        };
+
+        // Load cached roster first for instant offline readiness
+        loadCachedRoster();
+
+        // Fetch fresh roster from backend
+        fetchRoster();
+
+        // Start Camera
+        startCamera();
+
+        // Event Listeners
+        setupEventListeners();
+      }
+
+      function loadCachedRoster() {
+        try {
+          const cached = localStorage.getItem(ROSTER_STORAGE_KEY);
+          if (cached) {
+            roster = JSON.parse(cached);
+            updateRosterUI(false);
+          }
+        } catch (e) {
+          console.warn('Failed to load cached roster', e);
+        }
+      }
+
+      async function fetchRoster() {
+        setSyncStatus('syncing', 'Syncing...');
+        refreshIcon.classList.add('animate-spin');
+
+        try {
+          const res = await fetch(`${BACKEND_URL}?action=getRoster`, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+
+          if (data && data.status === 'success' && Array.isArray(data.roster)) {
+            roster = data.roster;
+            // Cache in localStorage
+            localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(roster));
+            setSyncStatus('online', 'Live Sync Connected');
+            updateRosterUI(true);
+          } else {
+            throw new Error((data && data.message) || 'Invalid roster format');
+          }
+        } catch (err) {
+          console.warn('Fetch roster failed:', err);
+          if (roster.length > 0) {
+            setSyncStatus('offline', 'Working Offline (Cached)');
+          } else {
+            setSyncStatus('error', 'Sync Failed');
+          }
+        } finally {
+          refreshIcon.classList.remove('animate-spin');
+        }
+      }
+
+      function setSyncStatus(state, message) {
+        syncStatusText.textContent = message;
+        syncStatusBadge.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full font-semibold border text-xs ';
+        if (state === 'online') {
+          syncStatusBadge.classList.add('bg-pastel-mint', 'text-pack-green', 'border-pack-green/20');
+        } else if (state === 'syncing') {
+          syncStatusBadge.classList.add('bg-pastel-sky', 'text-pack-navy', 'border-pack-navy/20');
+        } else if (state === 'offline') {
+          syncStatusBadge.classList.add('bg-yellow-100', 'text-yellow-800', 'border-yellow-300');
+        } else {
+          syncStatusBadge.classList.add('bg-red-100', 'text-red-700', 'border-red-300');
+        }
+      }
+
+      function updateRosterUI(showToast = false) {
+        rosterCountElem.textContent = roster.length;
+        rosterCountBadge.classList.remove('hidden');
+        renderSearchResults(scoutSearchInput.value.trim());
+
+        if (showToast && roster.length > 0) {
+          showAlert('success', `Roster loaded: ${roster.length} registered Cub Scouts ready.`);
+        }
+      }
+
+      // -------------------------------------------------------------
+      // 2. SEARCH & ROSTER SELECTION
+      // -------------------------------------------------------------
+      function renderSearchResults(filter = '') {
+        const term = filter.toLowerCase();
+        let matches = roster;
+
+        if (term) {
+          matches = roster.filter(s => {
+            const name = `${s.First_Name || ''} ${s.Last_Name || ''}`.toLowerCase();
+            const den = (s.Den || '').toLowerCase();
+            const car = String(s.Car_Number || '');
+            const id = (s.Scout_ID || '').toLowerCase();
+            return name.includes(term) || den.includes(term) || car.includes(term) || id.includes(term);
+          });
+        }
+
+        if (matches.length === 0) {
+          scoutSearchResults.innerHTML = `
+            <div class="p-6 text-center text-xs text-gray-500 space-y-2">
+              <p>No pre-registered scout found matching "<strong>${escapeHtml(filter)}</strong>".</p>
+              <button type="button" id="switch-to-walkin-btn" class="font-bold text-pack-orange hover:underline">
+                Register as Walk-In Racer →
+              </button>
+            </div>
+          `;
+          const switchBtn = document.getElementById('switch-to-walkin-btn');
+          if (switchBtn) {
+            switchBtn.addEventListener('click', () => {
+              walkInToggle.checked = true;
+              toggleWalkInMode(true);
+            });
+          }
+          return;
+        }
+
+        let html = '';
+        matches.slice(0, 15).forEach(s => {
+          const isSelected = selectedScout && selectedScout.Scout_ID === s.Scout_ID;
+          const isCheckedIn = Boolean(s.Checked_In);
+          const fullName = `${s.First_Name || ''} ${s.Last_Name || ''}`.trim() || 'Unnamed Scout';
+
+          html += `
+            <button
+              type="button"
+              data-scout-id="${s.Scout_ID}"
+              class="w-full text-left p-3 hover:bg-pack-cream/60 transition flex items-center justify-between gap-3 cursor-pointer ${isSelected ? 'bg-pastel-sky/50 font-bold border-l-4 border-pack-navy' : ''}"
+            >
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-pack-navy/10 text-pack-navy flex items-center justify-center font-bold text-xs">
+                  #${s.Car_Number || '--'}
+                </div>
+                <div>
+                  <div class="text-sm font-semibold text-pack-dark leading-tight">${escapeHtml(fullName)}</div>
+                  <div class="text-[11px] text-gray-500">${escapeHtml(s.Den || 'Den')} • ${escapeHtml(s.Scout_ID)}</div>
+                </div>
+              </div>
+
+              <div>
+                ${isCheckedIn 
+                  ? `<span class="text-[10px] font-bold bg-pastel-mint text-pack-green px-2 py-0.5 rounded-full border border-pack-green/20">Checked In</span>` 
+                  : `<span class="text-[10px] font-bold bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Pending</span>`
+                }
+              </div>
+            </button>
+          `;
+        });
+
+        scoutSearchResults.innerHTML = html;
+
+        // Attach click listeners to rows
+        scoutSearchResults.querySelectorAll('[data-scout-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-scout-id');
+            const found = roster.find(s => s.Scout_ID === id);
+            if (found) selectScout(found);
+          });
+        });
+      }
+
+      function selectScout(scout) {
+        selectedScout = scout;
+        renderSearchResults(scoutSearchInput.value.trim());
+
+        // Fill Active Scout Pill
+        pillCarNumber.textContent = scout.Car_Number ? `#${scout.Car_Number}` : '#--';
+        pillScoutName.textContent = `${scout.First_Name || ''} ${scout.Last_Name || ''}`.trim() || 'Scout';
+        pillScoutDen.textContent = (scout.Den || 'Den') + ' Den';
+        pillScoutId.textContent = scout.Scout_ID || 'PD170-2027-XXX';
+
+        if (scout.Checked_In) {
+          pillStatusTag.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-pastel-mint text-pack-green border border-pack-green/20';
+          pillStatusTag.textContent = 'Already Checked In';
+          checkinBtnText.textContent = 'Re-Print License / Update';
+        } else {
+          pillStatusTag.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-yellow-100 text-yellow-800 border border-yellow-300';
+          pillStatusTag.textContent = 'Pending Check-In';
+          checkinBtnText.textContent = 'Check In & Add to Print Queue';
+        }
+        activeScoutPill.classList.remove('hidden');
+
+        // Set official weight if already present
+        if (scout.Official_Weight_Oz) {
+          officialWeightInput.value = scout.Official_Weight_Oz;
+          validateWeight();
+        }
+
+        renderCanvas();
+      }
+
+      function toggleWalkInMode(isWalkIn) {
+        if (isWalkIn) {
+          rosterSearchSection.classList.add('hidden');
+          walkInSection.classList.remove('hidden');
+          selectedScout = null;
+          updateWalkInPreview();
+        } else {
+          walkInSection.classList.add('hidden');
+          rosterSearchSection.classList.remove('hidden');
+          if (roster.length > 0 && !selectedScout) {
+            selectScout(roster[0]);
+          }
+        }
+      }
+
+      function updateWalkInPreview() {
+        const first = walkInFirstName.value.trim() || 'New';
+        const last = walkInLastName.value.trim() || 'Racer';
+        const den = walkInDen.value || 'Lion';
+        const car = walkInCarNo.value.trim() || 'TBD';
+        const carTitle = walkInCarName.value.trim() || '';
+
+        selectedScout = {
+          Scout_ID: 'PD170-2027-WLK',
+          First_Name: first,
+          Last_Name: last,
+          Den: den,
+          Car_Number: car,
+          Car_Name: carTitle,
+          Checked_In: false,
+          isWalkIn: true
+        };
+
+        pillCarNumber.textContent = `#${car}`;
+        pillScoutName.textContent = `${first} ${last}`;
+        pillScoutDen.textContent = den + ' Den';
+        pillScoutId.textContent = 'WALK-IN';
+        pillStatusTag.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-pack-orange/20 text-pack-orange border border-pack-orange/30';
+        pillStatusTag.textContent = 'Walk-In';
+        activeScoutPill.classList.remove('hidden');
+
+        renderCanvas();
+      }
+
+      // -------------------------------------------------------------
+      // 3. WEIGHT INSPECTION VALIDATOR
+      // -------------------------------------------------------------
+      function validateWeight() {
+        const val = parseFloat(officialWeightInput.value);
+        if (isNaN(val) || val <= 0) {
+          weightIndicator.className = 'p-2.5 rounded-xl bg-gray-100 text-gray-600 text-xs font-bold flex items-center justify-center gap-2 border border-gray-200';
+          weightIndicator.innerHTML = '<span>⚖️ Enter weight to verify</span>';
+          return;
+        }
+
+        if (val <= 5.00) {
+          weightIndicator.className = 'p-2.5 rounded-xl bg-pastel-mint text-pack-green text-xs font-bold flex items-center justify-center gap-2 border border-pack-green/30';
+          weightIndicator.innerHTML = `<span>✅ Weight Pass: ${val.toFixed(2)} oz (Legal ≤ 5.00 oz)</span>`;
+        } else {
+          weightIndicator.className = 'p-2.5 rounded-xl bg-red-100 text-red-700 text-xs font-bold flex items-center justify-center gap-2 border border-red-300 animate-pulse';
+          weightIndicator.innerHTML = `<span>⚠️ Overweight: ${val.toFixed(2)} oz (> 5.00 oz limit!)</span>`;
+        }
+      }
+
+      // -------------------------------------------------------------
+      // 4. CAMERA & PHOTO CAPTURE
+      // -------------------------------------------------------------
+      async function startCamera() {
+        stopCamera();
+
+        const constraints = {
+          video: {
+            facingMode: currentFacingMode,
+            width: { ideal: 1280 },
+            height: { ideal: 720 }
+          },
+          audio: false
+        };
+
+        try {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            throw new Error('getUserMedia not supported in this browser');
+          }
+
+          mediaStream = await navigator.mediaDevices.getUserMedia(constraints);
+          cameraVideo.srcObject = mediaStream;
+          cameraVideo.classList.toggle('mirror-camera', currentFacingMode === 'user');
+          cameraFallback.classList.add('hidden');
+          cameraOverlayGuide.classList.remove('hidden');
+          cameraVideo.play();
+        } catch (err) {
+          console.warn('Camera stream error:', err);
+          cameraFallback.classList.remove('hidden');
+          cameraOverlayGuide.classList.add('hidden');
+        }
+      }
+
+      function stopCamera() {
+        if (mediaStream) {
+          mediaStream.getTracks().forEach(track => track.stop());
+          mediaStream = null;
+        }
+      }
+
+      function snapPhoto() {
+        if (!mediaStream) {
+          photoFileInput.click();
+          return;
+        }
+
+        const tempCanvas = document.createElement('canvas');
+        tempCanvas.width = cameraVideo.videoWidth || 1280;
+        tempCanvas.height = cameraVideo.videoHeight || 720;
+        const ctx = tempCanvas.getContext('2d');
+
+        // Handle mirror effect if front camera
+        if (currentFacingMode === 'user') {
+          ctx.translate(tempCanvas.width, 0);
+          ctx.scale(-1, 1);
+        }
+        ctx.drawImage(cameraVideo, 0, 0, tempCanvas.width, tempCanvas.height);
+
+        const img = new Image();
+        img.onload = () => {
+          activePhoto = img;
+          snappedPhotoPreview.src = img.src;
+          snappedPhotoPreview.classList.remove('hidden');
+          cameraOverlayGuide.classList.add('hidden');
+          snapPhotoBtn.classList.add('hidden');
+          retakePhotoBtn.classList.remove('hidden');
+          renderCanvas();
+        };
+        img.src = tempCanvas.toDataURL('image/jpeg', 0.92);
+      }
+
+      function retakePhoto() {
+        activePhoto = null;
+        snappedPhotoPreview.classList.add('hidden');
+        cameraOverlayGuide.classList.remove('hidden');
+        retakePhotoBtn.classList.add('hidden');
+        snapPhotoBtn.classList.remove('hidden');
+        renderCanvas();
+      }
+
+      function handleFileUpload(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            activePhoto = img;
+            snappedPhotoPreview.src = img.src;
+            snappedPhotoPreview.classList.remove('hidden');
+            cameraOverlayGuide.classList.add('hidden');
+            snapPhotoBtn.classList.add('hidden');
+            retakePhotoBtn.classList.remove('hidden');
+            cameraFallback.classList.add('hidden');
+            renderCanvas();
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // -------------------------------------------------------------
+      // 5. CANVAS DRIVER LICENSE RENDERER (HIGH-DPI 2048 x 1330)
+      // -------------------------------------------------------------
+      function renderCanvas() {
+        const ctx = licenseCanvas.getContext('2d');
+        const W = 2048;
+        const H = 1330;
+
+        licenseGeneratingOverlay.classList.remove('hidden');
+
+        // Clear canvas
+        ctx.clearRect(0, 0, W, H);
+
+        // 1. Draw Template Background
+        if (templateImage && templateImage.complete && templateImage.naturalWidth > 0) {
+          ctx.drawImage(templateImage, 0, 0, W, H);
+        } else {
+          // Fallback background if template not ready
+          ctx.fillStyle = '#15446B';
+          ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = "bold 48px 'Outfit', sans-serif";
+          ctx.fillText("PACK 170 PINEWOOD DERBY LICENSE", 100, 100);
+        }
+
+        // 2. Draw Scout Portrait Photo into Photo Area
+        // Target Box at 2X: X = 108, Y = 416, W = 542, H = 674, Radius = 28
+        const photoX = 108;
+        const photoY = 416;
+        const photoW = 542;
+        const photoH = 674;
+        const photoRadius = 28;
+
+        if (activePhoto && activePhoto.complete && activePhoto.naturalWidth > 0) {
+          // Calculate object-fit: cover cropping
+          const targetRatio = photoW / photoH;
+          const srcRatio = activePhoto.naturalWidth / activePhoto.naturalHeight;
+          let sx, sy, sw, sh;
+
+          if (srcRatio > targetRatio) {
+            sh = activePhoto.naturalHeight;
+            sw = activePhoto.naturalHeight * targetRatio;
+            sx = (activePhoto.naturalWidth - sw) / 2;
+            sy = 0;
+          } else {
+            sw = activePhoto.naturalWidth;
+            sh = activePhoto.naturalWidth / targetRatio;
+            sx = 0;
+            // Crop with slight favor toward top for faces
+            sy = Math.max(0, (activePhoto.naturalHeight - sh) * 0.22);
+          }
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.roundRect(photoX, photoY, photoW, photoH, photoRadius);
+          ctx.clip();
+          ctx.drawImage(activePhoto, sx, sy, sw, sh, photoX, photoY, photoW, photoH);
+          ctx.restore();
+
+          // Border stroke around photo
+          ctx.save();
+          ctx.strokeStyle = '#0B253A';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.roundRect(photoX, photoY, photoW, photoH, photoRadius);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 3. Render Scout Data Text into Boxes
+        const scout = selectedScout || {
+          Scout_ID: 'PD170-2027-000',
+          First_Name: 'SAMPLE',
+          Last_Name: 'RACER',
+          Den: 'LION',
+          Car_Number: '00',
+          Car_Name: 'RACER SPEED'
+        };
+
+        const fullName = `${scout.First_Name || ''} ${scout.Last_Name || ''}`.trim().toUpperCase() || 'SCOUT RACER';
+        const denName = (scout.Den || 'CUB SCOUT').toUpperCase();
+        const carNo = String(scout.Car_Number || '--');
+        const carTitle = (scout.Car_Name || 'OFFICIAL RACER').toUpperCase();
+        const licenseNo = scout.Scout_ID || 'PD170-2027-000';
+
+        // Helper to draw clean white fill box and crisp text
+        function drawFieldBox(bx, by, bw, bh, text, initialFontSize, fontFamily, isMono = false) {
+          ctx.save();
+          // Crisp white fill
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.roundRect(bx, by, bw, bh, 8);
+          ctx.fill();
+
+          // Subtle box stroke
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // Text styling
+          ctx.fillStyle = isMono ? '#15446B' : '#0B253A';
+          ctx.textBaseline = 'middle';
+
+          let fontSize = initialFontSize;
+          ctx.font = `bold ${fontSize}px ${fontFamily}`;
+          const maxTextW = bw - 40;
+
+          // Auto shrink font for long strings
+          while (ctx.measureText(text).width > maxTextW && fontSize > 20) {
+            fontSize -= 2;
+            ctx.font = `bold ${fontSize}px ${fontFamily}`;
+          }
+
+          const textY = by + bh / 2;
+          ctx.fillText(text, bx + 22, textY);
+          ctx.restore();
+        }
+
+        // Field 1: LICENSE NO (2X: X=1066, Y=396, W=506, H=74)
+        drawFieldBox(1066, 396, 506, 74, licenseNo, 42, "'Plus Jakarta Sans', monospace", true);
+
+        // Field 2: NAME (2X: X=884, Y=510, W=956, H=72)
+        drawFieldBox(884, 510, 956, 72, fullName, 38, "'Plus Jakarta Sans', sans-serif");
+
+        // Field 3: DEN (2X: X=834, Y=602, W=1006, H=72)
+        drawFieldBox(834, 602, 1006, 72, `${denName} DEN`, 38, "'Plus Jakarta Sans', sans-serif");
+
+        // Field 4: CAR NO (2X: X=942, Y=694, W=898, H=72)
+        drawFieldBox(942, 694, 898, 72, carNo, 44, "'Outfit', sans-serif");
+
+        // Field 5: CAR NAME (2X: X=1026, Y=788, W=814, H=72)
+        drawFieldBox(1026, 788, 814, 72, carTitle, 36, "'Plus Jakarta Sans', sans-serif");
+
+        // Update preview <img> element
+        const dataUrl = licenseCanvas.toDataURL('image/png');
+        licensePreviewImg.src = dataUrl;
+        licenseGeneratingOverlay.classList.add('hidden');
+      }
+
+      // -------------------------------------------------------------
+      // 6. CHECK-IN LOGGING & QUEUE MANAGEMENT
+      // -------------------------------------------------------------
+      async function handleCheckInAndQueue() {
+        if (!selectedScout) {
+          showAlert('error', 'Please select a Scout or enter Walk-In details first.');
+          return;
+        }
+
+        checkinAndQueueBtn.disabled = true;
+        checkinBtnText.textContent = 'Recording Check-In...';
+
+        const weightVal = parseFloat(officialWeightInput.value) || 0;
+
+        try {
+          // If walk-in, perform registration first
+          if (selectedScout.isWalkIn) {
+            const regPayload = {
+              action: 'register',
+              firstName: selectedScout.First_Name,
+              lastName: selectedScout.Last_Name,
+              den: selectedScout.Den,
+              carNumber: selectedScout.Car_Number,
+              carName: selectedScout.Car_Name,
+              First_Name: selectedScout.First_Name,
+              Last_Name: selectedScout.Last_Name,
+              Den: selectedScout.Den,
+              Car_Number: selectedScout.Car_Number,
+              Car_Name: selectedScout.Car_Name
+            };
+
+            const regRes = await fetch(BACKEND_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(regPayload)
+            });
+            const regData = await regRes.json();
+            if (regData && (regData.status === 'success' || regData.data)) {
+              const resData = regData.data || regData;
+              selectedScout.Scout_ID = resData.Scout_ID || selectedScout.Scout_ID;
+              selectedScout.Car_Number = resData.Car_Number || selectedScout.Car_Number;
+              roster.push(selectedScout);
+              localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(roster));
+            }
+          }
+
+          // Send Check-In POST
+          const checkinPayload = {
+            action: 'checkIn',
+            scoutId: selectedScout.Scout_ID,
+            Scout_ID: selectedScout.Scout_ID,
+            weight: weightVal,
+            weightOz: weightVal,
+            Official_Weight_Oz: weightVal
+          };
+
+          const checkinRes = await fetch(BACKEND_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(checkinPayload)
+          });
+
+          // Re-render canvas to ensure any updated assigned IDs are stamped
+          renderCanvas();
+
+          // Mark checked in locally
+          selectedScout.Checked_In = true;
+          selectedScout.Official_Weight_Oz = weightVal;
+          localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(roster));
+
+          // Capture image data URL
+          const cardDataUrl = licenseCanvas.toDataURL('image/png');
+
+          // Add to Print Queue
+          addToPrintQueue({
+            scoutId: selectedScout.Scout_ID,
+            name: `${selectedScout.First_Name} ${selectedScout.Last_Name}`,
+            carNo: selectedScout.Car_Number,
+            imgData: cardDataUrl
+          });
+
+          showAlert('success', `Check-In complete! License for ${selectedScout.First_Name} ${selectedScout.Last_Name} queued for printing.`);
+          selectScout(selectedScout);
+
+        } catch (err) {
+          console.warn('Check-in online sync warning:', err);
+          // If offline, still queue locally!
+          selectedScout.Checked_In = true;
+          selectedScout.Official_Weight_Oz = weightVal;
+          localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(roster));
+
+          const cardDataUrl = licenseCanvas.toDataURL('image/png');
+          addToPrintQueue({
+            scoutId: selectedScout.Scout_ID,
+            name: `${selectedScout.First_Name} ${selectedScout.Last_Name}`,
+            carNo: selectedScout.Car_Number,
+            imgData: cardDataUrl
+          });
+
+          showAlert('warning', `Offline mode: Saved check-in locally and added license to print queue.`);
+          selectScout(selectedScout);
+        } finally {
+          checkinAndQueueBtn.disabled = false;
+          checkinBtnText.textContent = 'Check In & Add to Print Queue';
+        }
+      }
+
+      function addToPrintQueue(item) {
+        printQueue.push(item);
+        sessionStorage.setItem(QUEUE_STORAGE_KEY, JSON.stringify(printQueue));
+        renderPrintQueue();
+      }
+
+      function removeFromQueue(index) {
+        printQueue.splice(index, 1);
+        sessionStorage.setItem(QUEUE_STORAGE_KEY, JSON.stringify(printQueue));
+        renderPrintQueue();
+      }
+
+      function clearQueue() {
+        if (!confirm('Clear all queued licenses?')) return;
+        printQueue = [];
+        sessionStorage.removeItem(QUEUE_STORAGE_KEY);
+        renderPrintQueue();
+      }
+
+      function renderPrintQueue() {
+        const count = printQueue.length;
+        const sheetCount = Math.ceil(count / 8);
+
+        queueCountBadge.textContent = `${count % 8 === 0 && count > 0 ? 8 : count % 8} / 8 on sheet (${sheetCount} total page${sheetCount === 1 ? '' : 's'})`;
+        printSheetCount.textContent = count;
+        printSheetBtn.disabled = count === 0;
+        clearQueueBtn.disabled = count === 0;
+
+        if (count === 0) {
+          queueThumbnailsGrid.innerHTML = `
+            <div id="empty-queue-msg" class="col-span-full py-6 text-center text-xs text-gray-400">
+              No licenses queued yet.<br />Check in a racer to add to the sheet.
+            </div>
+          `;
+          return;
+        }
+
+        let html = '';
+        printQueue.forEach((card, idx) => {
+          html += `
+            <div class="relative group rounded-xl overflow-hidden border border-gray-200 bg-white shadow-sm p-1">
+              <img src="${card.imgData}" alt="Queued License" class="w-full h-auto rounded block" />
+              <div class="mt-1 flex items-center justify-between text-[10px]">
+                <span class="font-bold truncate text-pack-dark">${escapeHtml(card.name)}</span>
+                <button
+                  type="button"
+                  data-remove-idx="${idx}"
+                  class="text-red-500 hover:text-red-700 font-bold px-1"
+                  title="Remove from queue"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+          `;
+        });
+
+        queueThumbnailsGrid.innerHTML = html;
+
+        queueThumbnailsGrid.querySelectorAll('[data-remove-idx]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const idx = parseInt(btn.getAttribute('data-remove-idx'), 10);
+            removeFromQueue(idx);
+          });
+        });
+      }
+
+      // -------------------------------------------------------------
+      // 7. 8-UP SHEET PRINTER (AIRPRINT READY)
+      // -------------------------------------------------------------
+      function prepareAndPrintSheets() {
+        if (printQueue.length === 0) {
+          showAlert('error', 'Print queue is empty. Check in a racer first.');
+          return;
+        }
+
+        printSheetContainer.innerHTML = '';
+
+        // Chunk into groups of 8
+        const chunkSize = 8;
+        for (let i = 0; i < printQueue.length; i += chunkSize) {
+          const chunk = printQueue.slice(i, i + chunkSize);
+          const pageDiv = document.createElement('div');
+          pageDiv.className = 'print-page';
+
+          chunk.forEach(card => {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'print-card-wrapper';
+            const img = document.createElement('img');
+            img.src = card.imgData;
+            img.alt = `Pack 170 Driver License - ${card.name}`;
+            wrapper.appendChild(img);
+            pageDiv.appendChild(wrapper);
+          });
+
+          // Fill empty slots up to 8 if desired, or let page terminate
+          printSheetContainer.appendChild(pageDiv);
+        }
+
+        // Trigger print dialog
+        setTimeout(() => {
+          window.print();
+        }, 150);
+      }
+
+      // -------------------------------------------------------------
+      // 8. EVENT LISTENERS & UI HELPERS
+      // -------------------------------------------------------------
+      function setupEventListeners() {
+        // Search Input
+        scoutSearchInput.addEventListener('input', (e) => {
+          const val = e.target.value.trim();
+          clearSearchBtn.classList.toggle('hidden', val.length === 0);
+          renderSearchResults(val);
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+          scoutSearchInput.value = '';
+          clearSearchBtn.classList.add('hidden');
+          renderSearchResults('');
+          scoutSearchInput.focus();
+        });
+
+        // Walk-In Toggle
+        walkInToggle.addEventListener('change', (e) => {
+          toggleWalkInMode(e.target.checked);
+        });
+
+        [walkInFirstName, walkInLastName, walkInDen, walkInCarNo, walkInCarName].forEach(input => {
+          input.addEventListener('input', updateWalkInPreview);
+        });
+
+        // Weight Input
+        officialWeightInput.addEventListener('input', validateWeight);
+
+        // Camera Buttons
+        snapPhotoBtn.addEventListener('click', snapPhoto);
+        retakePhotoBtn.addEventListener('click', retakePhoto);
+
+        switchCameraBtn.addEventListener('click', () => {
+          currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
+          startCamera();
+        });
+
+        uploadPhotoBtn.addEventListener('click', () => photoFileInput.click());
+        triggerFileUploadBtn.addEventListener('click', () => photoFileInput.click());
+        photoFileInput.addEventListener('change', (e) => {
+          if (e.target.files && e.target.files[0]) {
+            handleFileUpload(e.target.files[0]);
+          }
+        });
+
+        // Refresh Roster
+        refreshRosterBtn.addEventListener('click', fetchRoster);
+
+        // Check-in & Queue
+        checkinAndQueueBtn.addEventListener('click', handleCheckInAndQueue);
+
+        // Single PNG Download
+        directDownloadLicenseBtn.addEventListener('click', () => {
+          const a = document.createElement('a');
+          const name = selectedScout ? `${selectedScout.First_Name}_${selectedScout.Last_Name}` : 'License';
+          a.download = `Pack170_DerbyLicense_${name}.png`;
+          a.href = licenseCanvas.toDataURL('image/png');
+          a.click();
+        });
+
+        // Print Sheet
+        printSheetBtn.addEventListener('click', prepareAndPrintSheets);
+        clearQueueBtn.addEventListener('click', clearQueue);
+
+        // Alert dismiss
+        kioskAlertClose.addEventListener('click', () => kioskAlert.classList.add('hidden'));
+      }
+
+      function showAlert(type, message) {
+        kioskAlert.classList.remove('hidden', 'bg-green-50', 'border-green-200', 'text-green-800', 'bg-red-50', 'border-red-200', 'text-red-800', 'bg-yellow-50', 'border-yellow-200', 'text-yellow-800');
+
+        if (type === 'success') {
+          kioskAlert.classList.add('bg-green-50', 'border-green-200', 'text-green-800');
+          kioskAlertIcon.textContent = '✅';
+        } else if (type === 'error') {
+          kioskAlert.classList.add('bg-red-50', 'border-red-200', 'text-red-800');
+          kioskAlertIcon.textContent = '⚠️';
+        } else {
+          kioskAlert.classList.add('bg-yellow-50', 'border-yellow-200', 'text-yellow-800');
+          kioskAlertIcon.textContent = 'ℹ️';
+        }
+
+        kioskAlertText.textContent = message;
+      }
+
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Initialize on DOM ready
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+
+    })();
+  </script>
+</body>
+</html>

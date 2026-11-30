@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Pinewood Derby 2027 Registration | Cub Scout Pack 170</title>
+  <meta name="description" content="Pre-register your Cub Scout for the 2027 Pack 170 Pinewood Derby! Reserve car numbers and claim an Official Cub Scout Derby Driver License." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pack: {
+              navy: '#15446B',
+              dark: '#0B253A',
+              gold: '#E8A72B',
+              orange: '#DF6B26',
+              teal: '#007A8A',
+              green: '#267B44',
+              cream: '#FAF6EE',
+              paper: '#FFFFFF',
+              border: '#E2D9C8'
+            },
+            pastel: {
+              mint: '#D8F3E5',
+              'mint-dark': '#1F7A4D',
+              peach: '#FEE9D7',
+              'peach-dark': '#C85A1B',
+              gold: '#FEF3D6',
+              'gold-dark': '#B37D12',
+              sky: '#DCF0FA',
+              'sky-dark': '#026E86'
+            }
+          },
+          fontFamily: {
+            heading: ['Outfit', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          boxShadow: {
+            'bento': '0 4px 25px -4px rgba(11, 37, 58, 0.05), 0 2px 10px -2px rgba(11, 37, 58, 0.02)',
+            'bento-hover': '0 12px 35px -4px rgba(11, 37, 58, 0.1), 0 4px 15px -2px rgba(11, 37, 58, 0.05)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Modern form validation styles per validate-input-after-interaction guidance */
+    .field-hint {
+      display: block;
+      color: #64748B;
+      font-size: 0.8125rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .field-error-msg {
+      display: none;
+      color: #DC2626;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      margin-top: 0.35rem;
+    }
+
+    input:user-invalid, select:user-invalid {
+      border-color: #EF4444 !important;
+      background-color: #FEF2F2 !important;
+    }
+
+    input:user-invalid + .field-error-msg,
+    select:user-invalid + .field-error-msg {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    input:user-valid:not(:placeholder-shown),
+    select:user-valid:not([value=""]) {
+      border-color: #10B981;
+    }
+
+    @media print {
+      body {
+        background: white !important;
+        color: black !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-card {
+        border: 2px solid #0B253A !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-pack-cream text-pack-dark min-h-screen font-sans antialiased flex flex-col selection:bg-pack-gold selection:text-pack-dark">
+
+  <!-- Top Navigation Pill -->
+  <header class="sticky top-4 z-40 px-4 max-w-5xl mx-auto w-full no-print">
+    <div class="bg-white/90 backdrop-blur-md border border-pack-border/70 rounded-full py-2.5 px-4 sm:px-6 shadow-bento flex items-center justify-between transition-all">
+      <a href="index.html" class="flex items-center gap-2 group focus:outline-none focus:ring-2 focus:ring-pack-navy rounded-full">
+        <div class="w-8 h-8 rounded-full bg-pack-navy text-pack-gold flex items-center justify-center font-heading font-black text-sm group-hover:scale-105 transition-transform">
+          170
+        </div>
+        <div class="flex flex-col">
+          <span class="font-heading font-bold text-sm tracking-tight text-pack-dark leading-none">Pack 170</span>
+          <span class="text-[10px] text-gray-500 font-semibold uppercase tracking-wider">Unionville, CT</span>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-2 sm:gap-4 text-xs font-semibold">
+        <a href="portal.html" class="text-gray-600 hover:text-pack-navy transition-colors py-1.5 px-2.5 rounded-full hover:bg-gray-100 flex items-center gap-1">
+          <svg class="w-3.5 h-3.5 text-pack-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span class="hidden sm:inline">Member</span> Portal
+        </a>
+        <a href="derby-kiosk.html" class="text-pack-navy hover:text-pack-navy bg-pastel-sky/70 hover:bg-pastel-sky px-3 py-1.5 rounded-full transition-all flex items-center gap-1 font-bold">
+          <svg class="w-3.5 h-3.5 text-pack-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          Race Kiosk
+        </a>
+        <a href="#rules" class="text-gray-500 hover:text-pack-navy transition-colors py-1.5 px-2.5 rounded-full hover:bg-gray-100">
+          Rules
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-grow max-w-5xl mx-auto px-4 py-8 sm:py-12 w-full space-y-8">
+
+    <!-- Hero Header -->
+    <section class="text-center space-y-3 no-print">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pack-navy/5 border border-pack-navy/15 text-pack-navy text-xs font-semibold tracking-wide uppercase">
+        <span class="w-2 h-2 rounded-full bg-pack-orange animate-pulse"></span>
+        Annual Pack 170 Tradition • Saturday, March 20, 2027
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-heading font-extrabold text-pack-dark tracking-tight">
+        Pinewood Derby 2027
+      </h1>
+      <p class="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
+        Pre-register your Cub Scout racer to reserve their official car number and claim their personalized <span class="font-bold text-pack-navy">Official Derby Driver License</span>.
+      </p>
+    </section>
+
+    <!-- Registration Grid (Form + License Preview) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+      
+      <!-- Registration Form Column -->
+      <div id="form-container" class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-pack-border/60 transition-all">
+        
+        <div class="flex items-center justify-between pb-6 border-b border-gray-100 mb-6">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-heading font-bold text-pack-dark">Scout Pre-Registration</h2>
+            <p class="text-xs sm:text-sm text-gray-500">Fill in your Cub Scout's racer profile</p>
+          </div>
+          <span class="text-xs font-bold text-pack-navy bg-pastel-gold px-3 py-1.5 rounded-full border border-pack-gold/30">
+            Free Entry
+          </span>
+        </div>
+
+        <form id="derby-form" novalidate class="space-y-5">
+
+          <!-- Scout Name Fields (Two Columns) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- First Name -->
+            <div>
+              <label for="first-name" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
+                Scout First Name <span class="text-red-500">*</span>
+              </label>
+              <span id="first-name-hint" class="field-hint">As you'd like it on the license</span>
+              <input
+                type="text"
+                id="first-name"
+                name="First_Name"
+                required
+                autocomplete="given-name"
+                placeholder="e.g. Leo"
+                aria-describedby="first-name-hint"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-base text-pack-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pack-navy focus:border-transparent transition"
+              />
+              <div class="field-error-msg" role="alert">
+                <span>⚠️</span> <span>Please enter the Scout's first name.</span>
+              </div>
+            </div>
+
+            <!-- Last Name -->
+            <div>
+              <label for="last-name" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
+                Scout Last Name <span class="text-red-500">*</span>
+              </label>
+              <span id="last-name-hint" class="field-hint">Family name</span>
+              <input
+                type="text"
+                id="last-name"
+                name="Last_Name"
+                required
+                autocomplete="family-name"
+                placeholder="e.g. Miller"
+                aria-describedby="last-name-hint"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-base text-pack-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pack-navy focus:border-transparent transition"
+              />
+              <div class="field-error-msg" role="alert">
+                <span>⚠️</span> <span>Please enter the Scout's last name.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Den Rank Dropdown -->
+          <div>
+            <label for="den-rank" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
+              Den / Rank <span class="text-red-500">*</span>
+            </label>
+            <span id="den-hint" class="field-hint">Determines your Scout's racing heat division</span>
+            <select
+              id="den-rank"
+              name="Den"
+              required
+              aria-describedby="den-hint"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-base text-pack-dark bg-white focus:outline-none focus:ring-2 focus:ring-pack-navy focus:border-transparent transition"
+            >
+              <option value="" disabled selected>Select Cub Scout Den...</option>
+              <option value="Lion">Lion (Kindergarten)</option>
+              <option value="Tiger">Tiger (1st Grade)</option>
+              <option value="Wolf">Wolf (2nd Grade)</option>
+              <option value="Bear">Bear (3rd Grade)</option>
+              <option value="Webelos">Webelos (4th Grade)</option>
+              <option value="Arrow of Light">Arrow of Light (5th Grade)</option>
+            </select>
+            <div class="field-error-msg" role="alert">
+              <span>⚠️</span> <span>Please select your Cub Scout's current Den.</span>
+            </div>
+          </div>
+
+          <!-- Car Number & Car Name Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Requested Car Number -->
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label for="car-number" class="block text-xs font-bold uppercase tracking-wider text-gray-700">
+                  Car Number <span class="text-gray-400 font-normal lowercase">(optional)</span>
+                </label>
+                <span class="text-[10px] text-pack-teal font-semibold">1 – 999</span>
+              </div>
+              <span id="car-number-hint" class="field-hint">Leave blank to assign next available</span>
+              <input
+                type="number"
+                id="car-number"
+                name="Car_Number"
+                min="1"
+                max="999"
+                placeholder="Auto-assign"
+                aria-describedby="car-number-hint"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-base text-pack-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pack-navy focus:border-transparent transition"
+              />
+            </div>
+
+            <!-- Car Name -->
+            <div>
+              <label for="car-name" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
+                Car Name <span class="text-gray-400 font-normal lowercase">(optional)</span>
+              </label>
+              <span id="car-name-hint" class="field-hint">e.g. Roaring Comet, Blue Bolt</span>
+              <input
+                type="text"
+                id="car-name"
+                name="Car_Name"
+                maxlength="30"
+                placeholder="Give your car a title!"
+                aria-describedby="car-name-hint"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-base text-pack-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pack-navy focus:border-transparent transition"
+              />
+            </div>
+          </div>
+
+          <!-- Parent Email -->
+          <div>
+            <label for="parent-email" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
+              Parent / Guardian Email <span class="text-gray-400 font-normal lowercase">(recommended)</span>
+            </label>
+            <span id="email-hint" class="field-hint">Receive registration confirmation & race-day schedule</span>
+            <input
+              type="email"
+              id="parent-email"
+              name="Parent_Email"
+              autocomplete="email"
+              placeholder="parent@example.com"
+              aria-describedby="email-hint"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-base text-pack-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pack-navy focus:border-transparent transition"
+            />
+            <div class="field-error-msg" role="alert">
+              <span>⚠️</span> <span>Please enter a valid email address (name@example.com).</span>
+            </div>
+          </div>
+
+          <!-- Error Alert Banner -->
+          <div id="submission-error" class="hidden p-4 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-sm space-y-1">
+            <div class="flex items-center gap-2 font-bold">
+              <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Registration Could Not Be Completed
+            </div>
+            <p id="error-message-text" class="text-xs text-red-700">Please check your network connection and try again.</p>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-2">
+            <button
+              type="submit"
+              id="submit-btn"
+              class="w-full min-h-[50px] py-3 px-6 rounded-2xl bg-pack-navy hover:bg-pack-dark text-white font-heading font-bold text-base shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2.5 disabled:opacity-60 disabled:pointer-events-none cursor-pointer"
+            >
+              <span id="btn-text">Complete Pre-Registration</span>
+              <svg id="btn-spinner" class="hidden animate-spin h-5 w-5 text-pack-gold" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+            </button>
+            <p class="text-center text-[11px] text-gray-400 mt-2">
+              Free to all registered Pack 170 Cub Scouts. No fee required.
+            </p>
+          </div>
+        </form>
+
+      </div>
+
+      <!-- Confirmation Screen (Hidden by default, shown upon successful registration) -->
+      <div id="confirmation-container" class="hidden lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-pack-green/30 transition-all animate-fadeIn">
+        <div class="text-center space-y-3 pb-6 border-b border-gray-100">
+          <div class="w-16 h-16 bg-pastel-mint text-pack-green rounded-full mx-auto flex items-center justify-center shadow-inner">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <span class="inline-block px-3 py-1 bg-green-100 text-pack-green text-xs font-bold rounded-full uppercase tracking-wider">
+            Pre-Registration Confirmed!
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-heading font-extrabold text-pack-dark">
+            You're In The Race!
+          </h2>
+          <p class="text-sm text-gray-600 max-w-md mx-auto">
+            Your racer registration has been logged in the Pack 170 Pinewood Derby 2027 roster.
+          </p>
+        </div>
+
+        <!-- Confirmed License Details Card -->
+        <div class="my-6 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-pack-navy to-pack-dark text-white space-y-4 shadow-xl relative overflow-hidden">
+          <div class="absolute -right-8 -bottom-8 opacity-10 pointer-events-none">
+            <svg class="w-48 h-48" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+          </div>
+
+          <div class="flex items-center justify-between border-b border-white/15 pb-3">
+            <span class="text-xs uppercase font-bold text-pack-gold tracking-wider">Driver License ID</span>
+            <span id="confirmed-id" class="text-sm sm:text-base font-mono font-bold bg-white/10 px-3 py-1 rounded-lg tracking-wider text-white">PD170-2027-XXX</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 pt-1">
+            <div>
+              <span class="text-[11px] text-gray-300 uppercase block font-semibold">Racer Name</span>
+              <span id="confirmed-name" class="text-lg font-heading font-bold text-white leading-tight">Scout Name</span>
+            </div>
+            <div>
+              <span class="text-[11px] text-gray-300 uppercase block font-semibold">Den Division</span>
+              <span id="confirmed-den" class="text-lg font-heading font-bold text-pack-gold leading-tight">Wolf Den</span>
+            </div>
+            <div>
+              <span class="text-[11px] text-gray-300 uppercase block font-semibold">Car Number</span>
+              <span id="confirmed-car-no" class="text-2xl font-heading font-black text-white leading-none">#--</span>
+            </div>
+            <div>
+              <span class="text-[11px] text-gray-300 uppercase block font-semibold">Car Title</span>
+              <span id="confirmed-car-name" class="text-sm font-semibold text-gray-200 truncate block">Unassigned</span>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-white/15 flex items-center justify-between text-xs text-gray-300">
+            <span>📅 Race Date: March 20, 2027</span>
+            <span>📍 Unionville, CT</span>
+          </div>
+        </div>
+
+        <!-- Next Steps Instruction Box -->
+        <div class="p-4 rounded-2xl bg-pastel-sky/60 border border-pastel-sky-dark/20 text-xs sm:text-sm text-pack-dark space-y-2">
+          <div class="font-bold flex items-center gap-1.5 text-pack-navy">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Next Steps on Race Day:
+          </div>
+          <ol class="list-decimal list-inside space-y-1 text-gray-700 ml-1">
+            <li>Bring your completed car to the <strong>Check-In & Weigh-In Table</strong>.</li>
+            <li>Take your portrait photo at the <strong>Derby Photo Kiosk</strong>.</li>
+            <li>Receive your laminated <strong>Official Driver License</strong>!</li>
+          </ol>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-6 flex flex-col sm:flex-row gap-3">
+          <button
+            type="button"
+            id="register-another-btn"
+            class="flex-1 py-3 px-4 rounded-xl border border-gray-300 hover:bg-gray-50 text-pack-dark font-heading font-bold text-sm transition text-center cursor-pointer"
+          >
+            Register Another Scout
+          </button>
+          <a
+            href="derby-kiosk.html"
+            class="flex-1 py-3 px-4 rounded-xl bg-pack-navy hover:bg-pack-dark text-white font-heading font-bold text-sm transition text-center flex items-center justify-center gap-1.5"
+          >
+            <span>Open Race Kiosk</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Card Preview & Fast Info Bento -->
+      <div class="lg:col-span-5 space-y-6">
+
+        <!-- License Preview Bento Card -->
+        <div class="bg-white rounded-3xl p-6 shadow-bento border border-pack-border/60 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Official Souvenir</span>
+            <span class="text-xs font-bold text-pack-teal bg-pastel-sky px-2.5 py-1 rounded-full">Laminated At Check-In</span>
+          </div>
+
+          <h3 class="text-lg font-heading font-bold text-pack-dark">Derby Driver License</h3>
+          <p class="text-xs text-gray-600 leading-relaxed">
+            Every participating Cub Scout receives an official State of Connecticut style laminated Derby Driver's License printed live at check-in with their photo, car specs, and signature line!
+          </p>
+
+          <!-- Visual License Graphic Thumbnail -->
+          <div class="relative rounded-2xl overflow-hidden border-2 border-pack-navy/20 shadow-md group">
+            <img
+              src="./assets/derby-dl-template.jpg"
+              alt="Official Cub Scout Derby Driver License Sample"
+              class="w-full h-auto object-cover transform group-hover:scale-102 transition-transform duration-300"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-pack-dark/70 via-transparent to-transparent flex items-end p-4">
+              <span class="text-white text-xs font-bold flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-pack-gold" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                Issued Live On Race Day (3/20/2027)
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Schedule & Location Card -->
+        <div class="bg-white rounded-3xl p-6 shadow-bento border border-pack-border/60 space-y-4">
+          <h3 class="text-base font-heading font-bold text-pack-dark flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-pastel-gold text-pack-gold-dark flex items-center justify-center text-sm">🏁</span>
+            Race Day Details
+          </h3>
+          <div class="space-y-3 text-xs sm:text-sm text-gray-600">
+            <div class="flex items-start gap-3">
+              <div class="w-5 text-pack-navy font-bold">🗓️</div>
+              <div>
+                <span class="font-bold text-pack-dark block">Saturday, March 20, 2027</span>
+                <span>Check-in opens at 9:00 AM • First race at 10:00 AM</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-5 text-pack-navy font-bold">📍</div>
+              <div>
+                <span class="font-bold text-pack-dark block">Unionville, CT</span>
+                <span>Pack 170 Main Pavilion / Hall</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-5 text-pack-navy font-bold">🏆</div>
+              <div>
+                <span class="font-bold text-pack-dark block">Trophies & Badges</span>
+                <span>1st, 2nd, 3rd per Den division + Best Design & Scout Spirit</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Official Rules Section -->
+    <section id="rules" class="bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-pack-border/60 space-y-6 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-100 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-pack-teal">Pack 170 Regulations</span>
+          <h2 class="text-xl sm:text-2xl font-heading font-bold text-pack-dark">Official Pinewood Derby Rules</h2>
+        </div>
+        <span class="text-xs font-semibold text-gray-500 bg-gray-100 px-3 py-1 rounded-full w-fit">
+          BSA Standard 2027
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+        
+        <div class="p-5 rounded-2xl bg-pack-cream/70 border border-pack-border/60 space-y-2">
+          <div class="w-9 h-9 rounded-xl bg-pastel-peach text-pack-orange flex items-center justify-center font-bold text-sm">
+            ⚖️
+          </div>
+          <h4 class="font-heading font-bold text-pack-dark text-base">Weight Limit: 5.00 oz</h4>
+          <p class="text-xs text-gray-600 leading-relaxed">
+            The car cannot exceed <strong>5.00 ounces (141.7 grams)</strong> as measured on the official Pack 170 scale at the kiosk check-in table.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-pack-cream/70 border border-pack-border/60 space-y-2">
+          <div class="w-9 h-9 rounded-xl bg-pastel-sky text-pack-navy flex items-center justify-center font-bold text-sm">
+            📏
+          </div>
+          <h4 class="font-heading font-bold text-pack-dark text-base">Body Dimensions</h4>
+          <p class="text-xs text-gray-600 leading-relaxed">
+            Max overall length: <strong>7.00 inches</strong>. Max width: <strong>2.75 inches</strong>. Minimum underbody clearance: <strong>3/8 inch (0.375")</strong> so the car clears the track center guide.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-pack-cream/70 border border-pack-border/60 space-y-2">
+          <div class="w-9 h-9 rounded-xl bg-pastel-mint text-pack-green flex items-center justify-center font-bold text-sm">
+            🏎️
+          </div>
+          <h4 class="font-heading font-bold text-pack-dark text-base">Wheels & Lubrication</h4>
+          <p class="text-xs text-gray-600 leading-relaxed">
+            Only official BSA wheels and axles provided in the kit may be used. <strong>Dry powdered graphite only</strong>. No liquid oils or sprays are permitted.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-pack-border/60 bg-white py-6 px-4 no-print">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+      <div class="flex items-center gap-2">
+        <span class="font-heading font-bold text-pack-navy">Cub Scout Pack 170</span>
+        <span>•</span>
+        <span>Unionville & Farmington, CT</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="portal.html" class="hover:text-pack-navy transition">Member Portal</a>
+        <a href="derby-kiosk.html" class="hover:text-pack-navy transition font-semibold text-pack-navy">Race Kiosk</a>
+        <a href="budget.html" class="hover:text-pack-navy transition">Budget</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Client-side Logic Script -->
+  <script>
+    (function() {
+      const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxMsbLrl17Hu_H_AoN2vIb46NSL65RAU6nO_EZmfdgLz3XFtypDgn7ucK2xV_C3ji-0gw/exec';
+
+      const form = document.getElementById('derby-form');
+      const submitBtn = document.getElementById('submit-btn');
+      const btnText = document.getElementById('btn-text');
+      const btnSpinner = document.getElementById('btn-spinner');
+      const submissionError = document.getElementById('submission-error');
+      const errorMessageText = document.getElementById('error-message-text');
+
+      const formContainer = document.getElementById('form-container');
+      const confirmationContainer = document.getElementById('confirmation-container');
+      const registerAnotherBtn = document.getElementById('register-another-btn');
+
+      const confirmedId = document.getElementById('confirmed-id');
+      const confirmedName = document.getElementById('confirmed-name');
+      const confirmedDen = document.getElementById('confirmed-den');
+      const confirmedCarNo = document.getElementById('confirmed-car-no');
+      const confirmedCarName = document.getElementById('confirmed-car-name');
+
+      // Form submission handler
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        // Validate required fields
+        if (!form.checkValidity()) {
+          // Trigger browser validation visuals on touched fields
+          const firstInvalid = form.querySelector(':invalid');
+          if (firstInvalid) {
+            firstInvalid.focus();
+          }
+          return;
+        }
+
+        submissionError.classList.add('hidden');
+        setLoading(true);
+
+        const firstName = document.getElementById('first-name').value.trim();
+        const lastName = document.getElementById('last-name').value.trim();
+        const den = document.getElementById('den-rank').value;
+        const carNumber = document.getElementById('car-number').value.trim();
+        const carName = document.getElementById('car-name').value.trim();
+        const parentEmail = document.getElementById('parent-email').value.trim();
+
+        // Construct payload with both camelCase and underscore casing for full backend compatibility
+        const payload = {
+          action: 'register',
+          firstName: firstName,
+          lastName: lastName,
+          den: den,
+          carNumber: carNumber,
+          carName: carName,
+          parentEmail: parentEmail,
+          First_Name: firstName,
+          Last_Name: lastName,
+          Den: den,
+          Car_Number: carNumber,
+          Car_Name: carName,
+          Parent_Email: parentEmail
+        };
+
+        try {
+          // POST with Content-Type: text/plain;charset=utf-8 to prevent CORS preflight blocking
+          const response = await fetch(BACKEND_URL, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'text/plain;charset=utf-8'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok && response.type !== 'opaque') {
+            throw new Error('Server responded with HTTP ' + response.status);
+          }
+
+          const result = await response.json();
+
+          if (result && (result.status === 'success' || result.data || result.Scout_ID)) {
+            const data = result.data || result;
+            const scoutId = data.Scout_ID || data.scoutId || 'PD170-2027-' + Math.floor(100 + Math.random() * 900);
+            const assignedCar = data.Car_Number || data.carNumber || (carNumber ? carNumber : 'TBD');
+
+            // Populate confirmation
+            confirmedId.textContent = scoutId;
+            confirmedName.textContent = firstName + ' ' + lastName;
+            confirmedDen.textContent = den + ' Den';
+            confirmedCarNo.textContent = '#' + assignedCar;
+            confirmedCarName.textContent = carName || 'Car #' + assignedCar;
+
+            // Also cache into local registered list so user doesn't lose it if offline
+            try {
+              const localKey = 'p170_derby_my_registrations';
+              const existing = JSON.parse(localStorage.getItem(localKey) || '[]');
+              existing.push({
+                Scout_ID: scoutId,
+                First_Name: firstName,
+                Last_Name: lastName,
+                Den: den,
+                Car_Number: assignedCar,
+                Car_Name: carName,
+                Parent_Email: parentEmail,
+                Registered_At: new Date().toISOString()
+              });
+              localStorage.setItem(localKey, JSON.stringify(existing));
+            } catch (err) {
+              console.warn('localStorage save error:', err);
+            }
+
+            // Transition UI
+            formContainer.classList.add('hidden');
+            confirmationContainer.classList.remove('hidden');
+            window.scrollTo({ top: confirmationContainer.offsetTop - 80, behavior: 'smooth' });
+
+          } else {
+            throw new Error((result && result.message) ? result.message : 'Registration could not be completed.');
+          }
+
+        } catch (err) {
+          console.error('Registration error:', err);
+          errorMessageText.textContent = err.message || 'Network request failed. Please check your connection and retry.';
+          submissionError.classList.remove('hidden');
+          submissionError.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } finally {
+          setLoading(false);
+        }
+      });
+
+      // Register another scout button
+      registerAnotherBtn.addEventListener('click', function() {
+        form.reset();
+        confirmationContainer.classList.add('hidden');
+        formContainer.classList.remove('hidden');
+        document.getElementById('first-name').focus();
+      });
+
+      function setLoading(isLoading) {
+        submitBtn.disabled = isLoading;
+        if (isLoading) {
+          btnText.textContent = 'Securing Race Number...';
+          btnSpinner.classList.remove('hidden');
+        } else {
+          btnText.textContent = 'Complete Pre-Registration';
+          btnSpinner.classList.add('hidden');
+        }
+      }
+
+    })();
+  </script>
+</body>
+</html>
