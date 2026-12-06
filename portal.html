@@ -38,6 +38,49 @@
       }
     }
   </script>
+
+  <style>
+    /* Modern accessible accordion styling for Committee Meeting Corner */
+    .committee-accordion details summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+    .committee-accordion details summary::-webkit-details-marker {
+      display: none;
+    }
+    .committee-accordion details summary::before {
+      content: "";
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
+      flex-shrink: 0;
+      background-color: currentColor;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+      rotate: -90deg;
+    }
+    .committee-accordion details[open] > summary::before {
+      rotate: 0deg;
+    }
+    .committee-accordion details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+    .committee-accordion details:not([open])::details-content {
+      block-size: 0;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .committee-accordion details summary::before {
+        transition: rotate 0.2s ease;
+      }
+      .committee-accordion details::details-content {
+        transition: block-size 0.3s ease-in-out, content-visibility 0.3s ease-in-out allow-discrete;
+      }
+    }
+  </style>
 </head>
 
 <body class="bg-pack-cream text-pack-dark font-sans antialiased selection:bg-pack-gold selection:text-pack-dark min-h-screen flex flex-col justify-between">
@@ -74,9 +117,13 @@
       </a>
 
       <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center gap-7 font-medium text-sm">
+      <nav class="hidden md:flex items-center gap-6 font-medium text-sm">
         <a href="index.html" class="text-white/90 hover:text-pack-gold transition-colors flex items-center gap-1.5">
-          <span>←</span> Back to Pack Home
+          <span>←</span> Pack Home
+        </a>
+        <a href="#committee-corner" class="text-white/90 hover:text-pack-gold transition-colors flex items-center gap-1.5 font-semibold">
+          <span>📋</span>
+          <span>Committee Corner</span>
         </a>
         <a href="derby-register.html" class="text-white/90 hover:text-pack-gold transition-colors flex items-center gap-1.5 font-semibold">
           <span>🏎️</span>
@@ -89,9 +136,7 @@
         <a href="#payments" class="text-pack-gold hover:text-white transition-colors flex items-center gap-1.5 font-semibold">
           <span>💳</span> Pay Dues &amp; Fees
         </a>
-        <a href="index.html#activities" class="text-white/90 hover:text-pack-gold transition-colors">Activities</a>
-        <a href="index.html#faq" class="text-white/90 hover:text-pack-gold transition-colors">FAQ</a>
-        <a href="index.html#contact" class="text-white/90 hover:text-pack-gold transition-colors">Contact Leadership</a>
+        <a href="index.html#contact" class="text-white/90 hover:text-pack-gold transition-colors">Contact</a>
       </nav>
 
       <!-- Primary CTA -->
@@ -239,16 +284,16 @@
           <div class="space-y-3 max-w-2xl">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-white border border-white/30 text-xs font-bold uppercase tracking-wider">
               <span class="w-2 h-2 rounded-full bg-pack-gold animate-pulse"></span>
-              Saturday, March 20, 2027 • Official Event
+              Sunday, February 21, 2027 • $5 Entry Fee
             </div>
             <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-white">
               Pack 170 Pinewood Derby 2027
             </h2>
             <p class="text-sm text-white/90 leading-relaxed">
-              Pre-register your Cub Scout racer to reserve their car number and receive a personalized State of CT Cub Scout Derby Driver License. Volunteers and parents can also access the live photo kiosk &amp; 8-up sheet printer.
+              Pre-register your Cub Scout racer ($5 entry fee per racer) to reserve their car number and receive a personalized State of CT Cub Scout Derby Driver License. Volunteers and parents can also access the live photo kiosk &amp; 8-up sheet printer.
             </p>
           </div>
-          <div class="flex-shrink-0 flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+          <div class="flex-shrink-0 flex flex-col sm:flex-row flex-wrap gap-3 w-full md:w-auto">
             <a 
               href="derby-register.html" 
               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-pack-gold hover:bg-yellow-400 text-pack-dark font-heading font-extrabold text-sm rounded-2xl shadow-md hover:shadow-xl transition-all transform hover:-translate-y-0.5 text-center"
@@ -256,15 +301,156 @@
               <span>Pre-Register Scout</span>
               <span>→</span>
             </a>
+            <button
+              type="button"
+              onclick="openPaymentModal('Pinewood Derby Entry Fee')"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#008CFF] hover:bg-[#0070CC] text-white font-heading font-bold text-sm rounded-2xl shadow-md hover:shadow-xl transition-all text-center cursor-pointer"
+            >
+              <span>💳</span>
+              <span>Pay $5 Entry Fee</span>
+            </button>
             <a 
               href="derby-kiosk.html" 
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white border border-white/30 font-heading font-bold text-sm rounded-2xl shadow-md hover:shadow-xl transition-all text-center"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-white/10 hover:bg-white/20 text-white border border-white/30 font-heading font-bold text-sm rounded-2xl shadow-md hover:shadow-xl transition-all text-center"
             >
               <svg class="w-4 h-4 text-pack-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
               <span>Race Day Kiosk</span>
             </a>
           </div>
         </div>
+
+        <!-- ================= CARD: PACK COMMITTEE MEETING CORNER ================= -->
+        <section id="committee-corner" aria-labelledby="committee-corner-heading" class="md:col-span-2 bg-white rounded-3xl overflow-hidden shadow-md border border-pack-border scroll-mt-24">
+          <!-- Section Header -->
+          <div class="p-6 sm:p-8 bg-gradient-to-r from-pack-cream via-white to-pack-cream/60 border-b border-pack-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pack-teal/10 text-pack-teal border border-pack-teal/20 text-xs font-bold uppercase tracking-wider">
+                <span>📋</span>
+                <span>Pack Leadership Updates</span>
+              </div>
+              <h2 id="committee-corner-heading" class="font-heading text-2xl sm:text-3xl font-extrabold text-pack-navy">
+                Pack Committee Meeting Corner
+              </h2>
+              <p class="text-sm text-pack-dark/70 max-w-2xl">
+                Parent-friendly monthly recaps of key highlights, schedule updates, and decisions from our Pack 170 Committee Meetings.
+              </p>
+            </div>
+            <div class="flex-shrink-0">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-pack-navy/5 text-pack-navy border border-pack-navy/15 text-xs font-bold">
+                <span class="w-2 h-2 rounded-full bg-pack-green"></span>
+                Latest: Nov 2026
+              </span>
+            </div>
+          </div>
+
+          <!-- Monthly Meeting Recaps Accordion -->
+          <div class="committee-accordion divide-y divide-pack-border/70">
+            <!-- Meeting Recap #1: November 2026 -->
+            <details open class="group">
+              <summary class="px-6 sm:px-8 py-5 hover:bg-pack-cream/50 transition-colors text-pack-navy font-heading font-bold text-base sm:text-lg select-none">
+                <span class="flex flex-wrap items-center gap-2.5 flex-1">
+                  <span>Committee Chair Corner: November 2026 Pack Meeting Recap</span>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-sans font-bold bg-pack-gold/20 text-pack-dark border border-pack-gold/40">
+                    Meeting Date: Nov 8, 2026
+                  </span>
+                </span>
+              </summary>
+
+              <div class="px-6 sm:px-8 pb-8 pt-2 space-y-6">
+                <!-- Welcome Banner -->
+                <p class="text-sm sm:text-base text-pack-dark/85 leading-relaxed bg-pack-cream/70 border border-pack-border/70 rounded-2xl p-4 sm:p-5">
+                  Welcome to this month's <strong>Committee Chair Corner</strong>! Below is a quick, parent-friendly recap of key highlights and decisions from our Pack Committee Meeting on <strong>November 8, 2026</strong>.
+                </p>
+
+                <!-- Topic Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+
+                  <!-- Topic 1: November Activities & Schedule Adjustments -->
+                  <div class="rounded-2xl bg-amber-50/60 border border-amber-200/70 p-5 space-y-2.5">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg flex-shrink-0">🍂</span>
+                      <h3 class="font-heading font-bold text-pack-navy text-base leading-snug">November Activities &amp; Schedule Adjustments</h3>
+                    </div>
+                    <p class="text-sm text-pack-dark/80 leading-relaxed">
+                      <strong>Pack Hike at Pigeon Hill Preserve:</strong> Join us for a 2- to 3-mile hike at Pigeon Hill Preserve! Please note the weekend schedule adjustment: the <strong>Pack Hike is set for Saturday</strong>, while <strong>gazebo decorating will take place on Sunday</strong>.
+                    </p>
+                  </div>
+
+                  <!-- Topic 2: Veterans Day Flag Ceremonies -->
+                  <div class="rounded-2xl bg-sky-50/60 border border-sky-200/70 p-5 space-y-2.5">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-9 h-9 rounded-xl bg-sky-100 text-pack-navy flex items-center justify-center text-lg flex-shrink-0">🇺🇸</span>
+                      <h3 class="font-heading font-bold text-pack-navy text-base leading-snug">Veterans Day Flag Ceremonies</h3>
+                    </div>
+                    <p class="text-sm text-pack-dark/80 leading-relaxed">
+                      Scouts are proudly representing our Pack in Veterans Day flag ceremonies and pledge events at local schools, including <strong>Westwoods</strong> and <strong>Noah Wallace</strong>.
+                    </p>
+                  </div>
+
+                  <!-- Topic 3: Scouting for Food Campaign Recap (Full Width Highlight) -->
+                  <div class="md:col-span-2 rounded-2xl bg-emerald-50/60 border border-emerald-200/80 p-5 sm:p-6 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-emerald-100 text-pack-green flex items-center justify-center text-lg flex-shrink-0">🥫</span>
+                        <h3 class="font-heading font-bold text-pack-navy text-base sm:text-lg leading-snug">Scouting for Food Campaign Recap</h3>
+                      </div>
+                      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pack-green text-white text-xs font-extrabold shadow-xs">
+                        5,000 lbs Collected!
+                      </span>
+                    </div>
+                    <p class="text-sm text-pack-dark/85 leading-relaxed">
+                      Thank you to all our families for supporting the food drive! Our Pack collected <strong>5,000 lbs of donations</strong>.
+                    </p>
+                    <div class="bg-white/80 rounded-xl p-4 border border-emerald-200/60 space-y-2">
+                      <div class="text-xs font-bold uppercase tracking-wider text-pack-green">Lessons Learned &amp; Future Improvements</div>
+                      <ul class="text-sm text-pack-dark/80 space-y-1.5 list-disc list-inside">
+                        <li>Moving from door bags to door tags affected our total collection and raised visibility concerns.</li>
+                        <li>While digital mapping helped route clarity, safety concerns were identified around certain HOAs and roadside locations.</li>
+                        <li>For future drives, leadership is evaluating the use of <strong>biodegradable bags</strong> and improved route feedback tools.</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <!-- Topic 4: December Holiday Potluck & Fundraising Update -->
+                  <div class="rounded-2xl bg-rose-50/50 border border-rose-200/70 p-5 space-y-2.5">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-lg flex-shrink-0">🎄</span>
+                      <h3 class="font-heading font-bold text-pack-navy text-base leading-snug">December Holiday Potluck &amp; Fundraising Update</h3>
+                    </div>
+                    <ul class="text-sm text-pack-dark/80 space-y-2 leading-relaxed">
+                      <li><strong>Winter Holiday Party:</strong> Get ready for a festive winter potluck complete with family holiday snacks and cookie jar activities!</li>
+                      <li><strong>Fundraising Note:</strong> To avoid overlap with a troop campout, leadership decided to skip this year's craft fair fundraiser.</li>
+                    </ul>
+                  </div>
+
+                  <!-- Topic 5: Upcoming Events & Parent Resources -->
+                  <div class="rounded-2xl bg-indigo-50/50 border border-indigo-200/70 p-5 space-y-2.5">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-9 h-9 rounded-xl bg-indigo-100 text-pack-navy flex items-center justify-center text-lg flex-shrink-0">📜</span>
+                      <h3 class="font-heading font-bold text-pack-navy text-base leading-snug">Upcoming Events &amp; Parent Resources</h3>
+                    </div>
+                    <ul class="text-sm text-pack-dark/80 space-y-2 leading-relaxed">
+                      <li><strong>Liberty in Action Time Capsule:</strong> We are working to host our Liberty in Action time capsule event at the <strong>Unionville Museum</strong>.</li>
+                      <li><strong>Rechartering &amp; Parent Portal:</strong> Annual rechartering administrative tasks are moving forward. Additionally, a backend parent portal is being added to our pack website to easily access medical forms and pack resources.</li>
+                    </ul>
+                  </div>
+
+                </div>
+
+                <!-- Sign-off Bar -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-pack-border/70 text-xs sm:text-sm text-pack-dark/75">
+                  <p class="font-medium">
+                    Thank you for all you do to support our Scouts! If you have any questions, feel free to connect with pack leadership.
+                  </p>
+                  <a href="mailto:cspack170ct@gmail.com" class="inline-flex items-center gap-1.5 text-pack-navy hover:text-pack-orange font-bold whitespace-nowrap transition-colors">
+                    <span>Email Pack Leadership</span>
+                    <span>→</span>
+                  </a>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
 
         <!-- ================= CARD: PACK DUES & ACTIVITY FEES ================= -->
         <div id="payments" class="bg-white rounded-3xl overflow-hidden shadow-md border border-pack-border hover:shadow-xl transition-all duration-300 flex flex-col justify-between group scroll-mt-24">
@@ -670,6 +856,7 @@
                   <label class="block text-xs font-bold uppercase tracking-wider text-pack-navy mb-1.5">Payment Purpose *</label>
                   <select id="pay-purpose" onchange="handlePurposeChange()" required class="w-full bg-pack-cream/60 border border-pack-border rounded-xl px-3.5 py-2.5 text-sm text-pack-dark focus:outline-none focus:border-pack-navy focus:bg-white transition-all">
                     <option value="Pack Annual Dues" selected>Pack Annual Dues ($55.00)</option>
+                    <option value="Pinewood Derby Entry Fee">Pinewood Derby Entry Fee ($5.00)</option>
                     <option value="Fall Campout Fee">Fall Campout / Outing Fee</option>
                     <option value="Spring Campout Fee">Spring Campout / Outing Fee</option>
                     <option value="Pinewood Derby Kit">Pinewood Derby Extra Car ($5.00)</option>
@@ -821,8 +1008,15 @@
     // ================= PAYMENTS & DUES SYSTEM =================
     const PAYMENTS_API_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzUsB4u0EmtFZr_uHpD9D2E2dVGONHf_dRF9IVJVE8pNiLjmm0fympd-GqFXOKg7hv6/exec';
 
-    function openPaymentModal() {
+    function openPaymentModal(presetPurpose) {
       const modal = document.getElementById('payment-modal');
+      if (presetPurpose) {
+        const purposeSelect = document.getElementById('pay-purpose');
+        if (purposeSelect) {
+          purposeSelect.value = presetPurpose;
+          handlePurposeChange();
+        }
+      }
       if (modal) {
         modal.classList.remove('hidden');
         document.body.classList.add('overflow-hidden');
@@ -865,7 +1059,7 @@
 
       if (purpose === 'Pack Annual Dues') {
         amtInput.value = '55';
-      } else if (purpose === 'Pinewood Derby Kit') {
+      } else if (purpose === 'Pinewood Derby Entry Fee' || purpose === 'Pinewood Derby Kit') {
         amtInput.value = '5';
       } else if (purpose === 'Voluntary Pack Donation') {
         if (!amtInput.value || amtInput.value === '55') amtInput.value = '25';
@@ -1039,8 +1233,10 @@
     // Initialize state on page load
     document.addEventListener('DOMContentLoaded', () => {
       checkPortalAuth();
-      if (window.location.hash === '#payments') {
-        setTimeout(openPaymentModal, 300);
+      if (window.location.hash === '#payments-derby') {
+        setTimeout(() => openPaymentModal('Pinewood Derby Entry Fee'), 300);
+      } else if (window.location.hash === '#payments') {
+        setTimeout(() => openPaymentModal(), 300);
       }
     });
   </script>
