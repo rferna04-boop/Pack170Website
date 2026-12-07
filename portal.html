@@ -80,6 +80,214 @@
         transition: block-size 0.3s ease-in-out, content-visibility 0.3s ease-in-out allow-discrete;
       }
     }
+
+    /* Modern accessible scrollable tablist (per tabs guidance) */
+    @property --fade-start {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+    @property --fade-end {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+    .treasury-tablist {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: inline proximity;
+      scroll-padding-inline: 2.5rem;
+      scrollbar-width: none;
+      --fade-size: 2.5rem;
+      --fade-dir: right;
+      --fade-start-pos: 0;
+      --fade-end-pos: 100%;
+      mask:
+        linear-gradient(black, black) no-clip subtract,
+        linear-gradient(to var(--fade-dir), black, transparent) var(--fade-start-pos) 0 / var(--fade-start) 100% no-repeat no-clip,
+        linear-gradient(to var(--fade-dir), transparent, black) var(--fade-end-pos) 0 / var(--fade-end) 100% no-repeat no-clip;
+      animation: treasury-fade-start linear both, treasury-fade-end linear both;
+      animation-timeline: scroll(self inline);
+      animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+    }
+    .treasury-tablist::-webkit-scrollbar {
+      display: none;
+    }
+    @keyframes treasury-fade-start {
+      to { --fade-start: var(--fade-size); }
+    }
+    @keyframes treasury-fade-end {
+      from { --fade-end: var(--fade-size); }
+    }
+    .treasury-tablist.more-start {
+      --fade-start: var(--fade-size);
+    }
+    .treasury-tablist.more-end {
+      --fade-end: var(--fade-size);
+    }
+    .treasury-tab {
+      flex: none;
+      scroll-snap-align: start;
+      position: relative;
+      white-space: nowrap;
+      color: rgba(11, 37, 58, 0.68);
+      transition: color 0.15s ease;
+    }
+    .treasury-tab:hover {
+      color: #15446B;
+    }
+    .treasury-tab[aria-selected="true"] {
+      color: #15446B;
+    }
+    .treasury-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid #15446B;
+    }
+
+    /* Modern responsive data tables with sticky headers & container-query card stacking */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(520px, 75vh);
+      container-type: inline-size;
+      border: 1px solid #E2D9C8;
+      border-radius: 1rem;
+      background: #ffffff;
+    }
+    .responsive-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.8125rem;
+    }
+    .responsive-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: #FAF6EE;
+    }
+    .responsive-table thead th {
+      text-align: left;
+      font-weight: 700;
+      color: #15446B;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.6875rem;
+      padding: 0.75rem 0.875rem;
+      border-bottom: 1px solid #E2D9C8;
+      white-space: nowrap;
+    }
+    .responsive-table tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background: #ffffff;
+      text-align: left;
+      font-weight: 700;
+      color: #0B253A;
+      padding: 0.75rem 0.875rem;
+      border-bottom: 1px solid #F1ECE1;
+      white-space: nowrap;
+    }
+    .responsive-table tbody td {
+      padding: 0.75rem 0.875rem;
+      border-bottom: 1px solid #F1ECE1;
+      color: #0B253A;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .responsive-table tbody tr:hover th,
+    .responsive-table tbody tr:hover td {
+      background: #FAF6EE;
+    }
+
+    /* Column labels for stacked mobile view */
+    .accounts-table {
+      --label-2: "Den / Role";
+      --label-3: "Annual Dues";
+      --label-4: "Event Fees";
+      --label-5: "Fundraising Credits";
+      --label-6: "Payments Cleared";
+      --label-7: "Payments Pending";
+      --label-8: "Net Balance Due";
+      --label-9: "Status";
+    }
+    .family-txns-table {
+      --label-2: "Account";
+      --label-3: "Category";
+      --label-4: "Type / Method";
+      --label-5: "Amount";
+      --label-6: "Status";
+      --label-7: "Memo / Notes";
+    }
+    .ledger-table {
+      --label-2: "Txn ID";
+      --label-3: "Type";
+      --label-4: "Category / Event";
+      --label-5: "Scout / Payer";
+      --label-6: "Method";
+      --label-7: "Amount";
+      --label-8: "Status";
+      --label-9: "Reconcile";
+    }
+
+    @container (width < 640px) {
+      .responsive-table,
+      .responsive-table thead,
+      .responsive-table tbody,
+      .responsive-table tr,
+      .responsive-table th,
+      .responsive-table td {
+        display: block;
+      }
+      .responsive-table thead {
+        display: none;
+      }
+      .responsive-table tbody tr {
+        margin: 0.75rem;
+        border: 1px solid #E2D9C8;
+        border-radius: 0.875rem;
+        overflow: hidden;
+        background: #ffffff;
+      }
+      .responsive-table tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        inset-inline-start: auto;
+        z-index: 2;
+        background: #FAF6EE;
+        border-bottom: 1px solid #E2D9C8;
+        font-size: 0.875rem;
+      }
+      .responsive-table tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        white-space: normal;
+        text-align: right;
+        padding: 0.55rem 0.875rem;
+      }
+      .responsive-table tbody td::before {
+        font-weight: 700;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: rgba(21, 68, 107, 0.75);
+        text-align: left;
+        flex-shrink: 0;
+      }
+      .responsive-table tbody td:nth-child(2)::before { content: var(--label-2) ": "; }
+      .responsive-table tbody td:nth-child(3)::before { content: var(--label-3) ": "; }
+      .responsive-table tbody td:nth-child(4)::before { content: var(--label-4) ": "; }
+      .responsive-table tbody td:nth-child(5)::before { content: var(--label-5) ": "; }
+      .responsive-table tbody td:nth-child(6)::before { content: var(--label-6) ": "; }
+      .responsive-table tbody td:nth-child(7)::before { content: var(--label-7) ": "; }
+      .responsive-table tbody td:nth-child(8)::before { content: var(--label-8) ": "; }
+      .responsive-table tbody td:nth-child(9)::before { content: var(--label-9) ": "; }
+    }
   </style>
 </head>
 
@@ -134,7 +342,7 @@
           <span>Pack Budget</span>
         </a>
         <a href="#payments" class="text-pack-gold hover:text-white transition-colors flex items-center gap-1.5 font-semibold">
-          <span>💳</span> Pay Dues &amp; Fees
+          <span>💳</span> Family Account &amp; Treasury
         </a>
         <a href="index.html#contact" class="text-white/90 hover:text-pack-gold transition-colors">Contact</a>
       </nav>
@@ -303,7 +511,7 @@
             </a>
             <button
               type="button"
-              onclick="openPaymentModal('Pinewood Derby Entry Fee')"
+              onclick="openPaymentModal('Pinewood Derby', 5)"
               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#008CFF] hover:bg-[#0070CC] text-white font-heading font-bold text-sm rounded-2xl shadow-md hover:shadow-xl transition-all text-center cursor-pointer"
             >
               <span>💳</span>
@@ -452,52 +660,614 @@
           </div>
         </section>
 
-        <!-- ================= CARD: PACK DUES & ACTIVITY FEES ================= -->
-        <div id="payments" class="bg-white rounded-3xl overflow-hidden shadow-md border border-pack-border hover:shadow-xl transition-all duration-300 flex flex-col justify-between group scroll-mt-24">
-          <div class="p-8">
-            <div class="flex items-center justify-between mb-5">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#008CFF]/10 text-[#008CFF] text-xs font-bold uppercase tracking-wider">
-                <span>💳</span>
-                <span>Venmo Payments</span>
+        <!-- ================= SECTION: UNIFIED FAMILY ACCOUNT & TREASURY PORTAL ================= -->
+        <section id="payments" aria-labelledby="treasury-portal-heading" class="md:col-span-2 bg-white rounded-3xl overflow-hidden shadow-md border border-pack-border scroll-mt-24">
+          
+          <!-- Section Header -->
+          <div class="p-6 sm:p-8 bg-gradient-to-r from-pack-navy via-[#133C5E] to-pack-dark text-white border-b border-pack-teal/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pack-gold/20 text-pack-gold border border-pack-gold/40 text-xs font-bold uppercase tracking-wider">
+                <span>🏛️</span>
+                <span>Live Treasury Sync</span>
+              </div>
+              <h2 id="treasury-portal-heading" class="font-heading text-2xl sm:text-3xl font-extrabold text-white">
+                Family Account &amp; Treasury Portal
+              </h2>
+              <p class="text-sm text-pack-cream/80 max-w-2xl">
+                Check Scout balances &amp; fundraising credits, log Venmo dues or event payments, or manage the Pack ledger in the Treasurer Console.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-pack-cream font-semibold">
+                <span class="w-2 h-2 rounded-full bg-pack-gold"></span>
+                Venmo: <strong class="text-white">@CubScoutPack-Unionville</strong>
               </span>
-              <span class="text-xs font-semibold text-pack-dark/50">Dues: $55.00</span>
             </div>
-
-            <div class="w-12 h-12 rounded-2xl bg-sky-50 text-[#008CFF] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
-            </div>
-
-            <h2 class="font-heading text-2xl font-extrabold text-pack-navy mb-3 leading-snug">
-              Pack Dues &amp; Activity Payments
-            </h2>
-            <p class="text-sm text-pack-dark/80 leading-relaxed mb-6">
-              Log Scout annual dues ($55), campout fees, and activity costs to our Treasury database. Generates your official Venmo reference memo and opens Venmo to complete payment.
-            </p>
-
-            <ul class="text-xs text-pack-dark/70 space-y-2 border-t border-pack-border pt-4">
-              <li class="flex items-center gap-2">
-                <span class="text-pack-green font-bold">✓</span> <strong>Annual Pack Dues:</strong> $55.00 per registered Scout
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-pack-green font-bold">✓</span> Official Venmo: <strong class="text-pack-navy">@CubScoutPack-Unionville</strong>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-pack-green font-bold">✓</span> Generates traceable payment memo &amp; logs to sheet
-              </li>
-            </ul>
           </div>
 
-          <div class="p-8 pt-0">
-            <button 
-              type="button" 
-              onclick="openPaymentModal()" 
-              class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#008CFF] hover:bg-[#0070CC] text-white font-heading font-bold text-sm rounded-xl shadow transition-all group-hover:shadow-md"
+          <!-- Accessible 3-Tab Navigation Bar -->
+          <div class="border-b border-pack-border bg-pack-cream/60 px-4 sm:px-8">
+            <div
+              id="treasury-tablist"
+              class="treasury-tablist gap-2 sm:gap-6"
+              role="tablist"
+              focusgroup="tablist nomemory"
+              aria-label="Family Account and Treasury Portal tabs"
             >
-              <span>Pay Dues / Fees Online</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-            </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-lookup"
+                aria-selected="true"
+                tabindex="0"
+                focusgroupstart
+                data-panel="panel-lookup"
+                class="treasury-tab py-4 px-2 sm:px-3 font-heading font-bold text-sm flex items-center gap-2 cursor-pointer"
+              >
+                <span>🔍</span>
+                <span>Family Balance &amp; Credit Lookup</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-venmo"
+                aria-selected="false"
+                tabindex="-1"
+                data-panel="panel-venmo"
+                class="treasury-tab py-4 px-2 sm:px-3 font-heading font-bold text-sm flex items-center gap-2 cursor-pointer"
+              >
+                <span>💳</span>
+                <span>Pay Dues / Event Fee via Venmo</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-treasurer"
+                aria-selected="false"
+                tabindex="-1"
+                data-panel="panel-treasurer"
+                class="treasury-tab py-4 px-2 sm:px-3 font-heading font-bold text-sm flex items-center gap-2 cursor-pointer"
+              >
+                <span>🔐</span>
+                <span>Treasurer Console</span>
+              </button>
+            </div>
           </div>
-        </div>
+
+          <!-- ==================== TAB 1: FAMILY BALANCE & CREDIT LOOKUP ==================== -->
+          <div id="panel-lookup" role="tabpanel" aria-labelledby="tab-lookup">
+            <div class="p-6 sm:p-8 space-y-6">
+              
+              <!-- Email Lookup Form -->
+              <form id="family-lookup-form" onsubmit="handleFamilyLookup(event)" class="bg-pack-cream/60 border border-pack-border rounded-2xl p-5 sm:p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-end gap-3">
+                  <div class="flex-1">
+                    <label for="lookup-email" class="block text-xs font-bold uppercase tracking-wider text-pack-navy mb-1.5">
+                      Parent Registered Email Address *
+                    </label>
+                    <input
+                      type="email"
+                      id="lookup-email"
+                      required
+                      autocomplete="email"
+                      placeholder="Enter email on file in Scoutbook (e.g. parent@example.com)"
+                      class="w-full bg-white border border-pack-border rounded-xl px-4 py-3 text-sm text-pack-dark placeholder-pack-dark/40 focus:outline-none focus:border-pack-navy focus:ring-2 focus:ring-pack-navy/15 transition-all"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    id="lookup-submit-btn"
+                    class="px-6 py-3 bg-pack-navy hover:bg-pack-dark text-white font-heading font-bold text-sm rounded-xl shadow transition-all inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer disabled:opacity-60"
+                  >
+                    <span>Look Up Balance</span>
+                    <span>→</span>
+                  </button>
+                </div>
+                <p class="text-xs text-pack-dark/65">
+                  View your family's current annual dues, event fees, fundraising credits, cleared/pending Venmo payments, and recent ledger activity.
+                </p>
+              </form>
+
+              <!-- Lookup Error / Status Banner -->
+              <div id="lookup-status-banner" class="hidden rounded-2xl p-4 text-sm font-semibold border"></div>
+
+              <!-- Lookup Results Container (Revealed after successful lookup) -->
+              <div id="lookup-results" class="hidden space-y-6">
+                
+                <!-- 3 Summary KPI Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <!-- KPI 1: Total Balance Due -->
+                  <div id="kpi-due-card" class="rounded-2xl p-5 border border-pack-orange/30 bg-orange-50/70 space-y-1">
+                    <div class="text-xs font-bold uppercase tracking-wider text-pack-orange">Total Balance Due</div>
+                    <div id="kpi-total-due" class="font-heading text-3xl font-extrabold text-pack-dark">$0.00</div>
+                    <div id="kpi-due-sub" class="text-xs text-pack-dark/65">Current net amount owed</div>
+                  </div>
+                  <!-- KPI 2: Available Credit -->
+                  <div class="rounded-2xl p-5 border border-pack-green/30 bg-emerald-50/70 space-y-1">
+                    <div class="text-xs font-bold uppercase tracking-wider text-pack-green">Available Credits</div>
+                    <div id="kpi-total-credit" class="font-heading text-3xl font-extrabold text-pack-green">$0.00</div>
+                    <div class="text-xs text-pack-dark/65">Fundraising &amp; Scout account credits</div>
+                  </div>
+                  <!-- KPI 3: Pending Payments -->
+                  <div class="rounded-2xl p-5 border border-pack-gold/40 bg-amber-50/70 space-y-1">
+                    <div class="text-xs font-bold uppercase tracking-wider text-amber-800">Pending Payments</div>
+                    <div id="kpi-total-pending" class="font-heading text-3xl font-extrabold text-amber-900">$0.00</div>
+                    <div class="text-xs text-pack-dark/65">Submitted &amp; awaiting verification</div>
+                  </div>
+                </div>
+
+                <!-- Action Bar: Pay Balance Due + Email Statement -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-pack-cream/60 border border-pack-border rounded-2xl p-4">
+                  <div class="text-xs text-pack-dark/75">
+                    Showing records for <strong id="lookup-active-email" class="text-pack-navy"></strong>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <button
+                      type="button"
+                      id="pay-balance-venmo-btn"
+                      onclick="prefillVenmoFromLookup()"
+                      class="hidden px-5 py-2.5 bg-[#008CFF] hover:bg-[#0070CC] text-white font-heading font-bold text-xs sm:text-sm rounded-xl shadow transition-all inline-flex items-center gap-2 cursor-pointer"
+                    >
+                      <span>💳</span>
+                      <span>Pay Balance Due via Venmo</span>
+                    </button>
+                    <button
+                      type="button"
+                      id="email-statement-btn"
+                      onclick="handleEmailStatement()"
+                      class="px-5 py-2.5 bg-white hover:bg-pack-cream text-pack-navy border border-pack-border font-heading font-bold text-xs sm:text-sm rounded-xl shadow-xs transition-all inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
+                    >
+                      <span>📧</span>
+                      <span>Email Itemized Statement</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Matched Accounts Breakdown Table -->
+                <div class="space-y-2.5">
+                  <h3 id="accounts-table-heading" class="font-heading text-lg font-extrabold text-pack-navy">Matched Family Accounts</h3>
+                  <div tabindex="0" role="region" aria-labelledby="accounts-table-heading" class="table-wrapper">
+                    <table class="responsive-table accounts-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Name</th>
+                          <th scope="col">Den / Role</th>
+                          <th scope="col">Annual Dues</th>
+                          <th scope="col">Event Fees</th>
+                          <th scope="col">Fundraising Credits</th>
+                          <th scope="col">Payments Cleared</th>
+                          <th scope="col">Payments Pending</th>
+                          <th scope="col">Net Balance Due</th>
+                          <th scope="col">Status</th>
+                        </tr>
+                      </thead>
+                      <tbody id="lookup-accounts-tbody"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Recent Transactions Table -->
+                <div class="space-y-2.5">
+                  <h3 id="family-txns-heading" class="font-heading text-lg font-extrabold text-pack-navy">Recent Transactions</h3>
+                  <div tabindex="0" role="region" aria-labelledby="family-txns-heading" class="table-wrapper">
+                    <table class="responsive-table family-txns-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Date</th>
+                          <th scope="col">Account</th>
+                          <th scope="col">Category</th>
+                          <th scope="col">Type / Method</th>
+                          <th scope="col">Amount</th>
+                          <th scope="col">Status</th>
+                          <th scope="col">Memo / Notes</th>
+                        </tr>
+                      </thead>
+                      <tbody id="lookup-txns-tbody"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ==================== TAB 2: PAY DUES / EVENT FEE VIA VENMO ==================== -->
+          <div id="panel-venmo" role="tabpanel" aria-labelledby="tab-venmo" hidden="until-found">
+            <div class="p-6 sm:p-8">
+
+              <!-- SUCCESS SCREEN (Shown after recordPayment returns JSON) -->
+              <div id="payment-success-screen" class="hidden max-w-xl mx-auto text-center space-y-5 bg-pack-cream/60 rounded-3xl p-6 sm:p-8 border border-pack-border">
+                <div class="w-14 h-14 bg-pack-green/20 text-pack-green rounded-full flex items-center justify-center mx-auto text-2xl font-bold">
+                  ✓
+                </div>
+                <div class="space-y-1">
+                  <h3 class="font-heading text-2xl font-extrabold text-pack-navy">Payment Logged to Treasury!</h3>
+                  <p class="text-xs sm:text-sm text-pack-dark/70">
+                    Complete your transfer in Venmo using the button below so our Treasurer can match it automatically.
+                  </p>
+                </div>
+
+                <div class="bg-white border border-pack-border rounded-2xl p-5 text-left space-y-3 shadow-xs">
+                  <div class="text-[11px] uppercase text-pack-gold font-bold tracking-wider">Step 2: Complete Transfer in Venmo</div>
+                  <div class="text-xs flex justify-between border-b border-pack-border/60 pb-2 gap-3">
+                    <span class="text-pack-dark/70">Payment ID:</span>
+                    <strong id="receipt-payment-id" class="font-mono text-pack-navy text-right">—</strong>
+                  </div>
+                  <div class="text-xs flex justify-between border-b border-pack-border/60 pb-2 gap-3">
+                    <span class="text-pack-dark/70">Scout / Member:</span>
+                    <strong id="receipt-scout-name" class="text-pack-navy text-right">—</strong>
+                  </div>
+                  <div class="text-xs flex justify-between border-b border-pack-border/60 pb-2 gap-3">
+                    <span class="text-pack-dark/70">Category:</span>
+                    <strong id="receipt-purpose" class="text-pack-navy text-right">—</strong>
+                  </div>
+                  <div class="text-xs flex justify-between border-b border-pack-border/60 pb-2 gap-3">
+                    <span class="text-pack-dark/70">Amount:</span>
+                    <strong id="receipt-total" class="text-pack-green text-base font-heading">$0.00</strong>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold text-pack-dark/80 mb-1">Required Venmo Memo:</label>
+                    <div class="p-2.5 bg-pack-dark border border-pack-gold/60 rounded-xl font-mono text-pack-gold font-bold text-xs sm:text-sm flex justify-between items-center gap-2">
+                      <span id="receipt-memo" class="truncate select-all">—</span>
+                      <button type="button" id="copy-memo-btn" onclick="copyReceiptMemo()" class="text-xs uppercase bg-white/20 hover:bg-white/30 text-white px-3 py-1.5 rounded-lg transition-colors flex-shrink-0 cursor-pointer">
+                        Copy
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="pt-2">
+                    <a
+                      id="receipt-venmo-link"
+                      href="https://venmo.com/CubScoutPack-Unionville"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#008CFF] hover:bg-[#0070CC] text-white font-heading font-extrabold text-sm rounded-xl shadow transition-all transform hover:-translate-y-0.5"
+                    >
+                      <span>Open Venmo &amp; Pay</span>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                    </a>
+                  </div>
+                </div>
+
+                <button type="button" onclick="resetPaymentForm()" class="text-xs font-bold text-pack-navy hover:text-pack-orange underline cursor-pointer">
+                  ← Log Another Payment
+                </button>
+              </div>
+
+              <!-- UPGRADED PAYMENT FORM -->
+              <form id="portal-payment-form" onsubmit="submitPortalPayment(event)" class="max-w-3xl mx-auto space-y-5">
+                <!-- Bot Field Honeypot -->
+                <p class="hidden">
+                  <label>Leave this empty: <input name="bot_field" id="pay-hp" tabindex="-1" autocomplete="off" /></label>
+                </p>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-pack-border/70">
+                  <div>
+                    <h3 class="font-heading text-xl font-extrabold text-pack-navy">Pay Pack Dues or Event Fees via Venmo</h3>
+                    <p class="text-xs sm:text-sm text-pack-dark/70">Step 1: Log your Scout's payment below. Step 2: Click the generated Venmo link with your memo.</p>
+                  </div>
+                  <span class="text-xs font-bold text-[#008CFF] bg-sky-50 border border-sky-200 px-3 py-1.5 rounded-full w-fit">
+                    @CubScoutPack-Unionville
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="pay-parent-name" class="block text-xs font-bold uppercase tracking-wider text-pack-navy mb-1.5">Parent / Guardian Name *</label>
+                    <input type="text" id="pay-parent-name" required maxlength="100" autocomplete="name" placeholder="Jane Doe" class="w-full bg-pack-cream/60 border border-pack-border rounded-xl px-3.5 py-2.5 text-sm text-pack-dark placeholder-pack-dark/40 focus:outline-none focus:border-pack-navy focus:bg-white transition-all" />
+                  </div>
+                  <div>
+                    <label for="pay-parent-email" class="block text-xs font-bold uppercase tracking-wider text-pack-navy mb-1.5">Parent Email *</label>
+                    <input type="email" id="pay-parent-email" required maxlength="100" autocomplete="email" placeholder="parent@example.com" class="w-full bg-pack-cream/60 border border-pack-border rounded-xl px-3.5 py-2.5 text-sm text-pack-dark placeholder-pack-dark/40 focus:outline-none focus:border-pack-navy focus:bg-white transition-all" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="pay-scout-name" class="block text-xs font-bold uppercase tracking-wider text-pack-navy mb-1.5">Scout / Member Name *</label>
+                    <input type="text" id="pay-scout-name" required maxlength="100" placeholder="e.g. Leo Doe" class="w-full bg-pack-cream/60 border border-pack-border rounded-xl px-3.5 py-2.5 text-sm text-pack-dark placeholder-pack-dark/40 focus:outline-none focus:border-pack-navy focus:bg-white transition-all" />
+                  </div>
+                  <div>
+                    <label for="pay-scout-rank" class="block text-xs font-bold uppercase tracking-wider text-pack-navy mb-1.5">Rank / Role *</label>
+                    <select id="pay-scout-rank" required class="w-full bg-pack-cream/60 border border-pack-border rounded-xl px-3.5 py-2.5 text-sm text-pack-dark focus:outline-none focus:border-pack-navy focus:bg-white transition-all">
+                      <option value="Lion">Lion</option>
+                      <option value="Tiger">Tiger</option>
+                      <option value="Wolf">Wolf</option>
+                      <option value="Bear">Bear</option>
+                      <option value="Webelos">Webelos</option>
+                      <option value="AOL">AOL (Arrow of Light)</option>
+                      <option value="Adult Leader">Adult Leader</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="pay-purpose" class="block text-xs font-bold uppercase tracking-wider text-pack-navy mb-1.5">Category *</label>
+                    <select id="pay-purpose" onchange="handlePurposeChange()" required class="w-full bg-pack-cream/60 border border-pack-border rounded-xl px-3.5 py-2.5 text-sm text-pack-dark focus:outline-none focus:border-pack-navy focus:bg-white transition-all">
+                      <option value="Pack Annual Dues" selected>Pack Annual Dues ($55)</option>
+                      <option value="Pinewood Derby">Pinewood Derby ($10)</option>
+                      <option value="Campouts">Campouts ($25)</option>
+                      <option value="Recharter / Adult Fees">Recharter / Adult Fees ($80)</option>
+                      <option value="Fundraising - Mums">Fundraising - Mums</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="pay-amount" class="block text-xs font-bold uppercase tracking-wider text-pack-navy mb-1.5">Amount ($) *</label>
+                    <div class="flex items-center gap-2">
+                      <div class="relative flex-1">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 font-bold text-pack-dark/60 text-sm">$</span>
+                        <input type="number" id="pay-amount" required min="0.01" max="5000" step="0.01" value="55" class="w-full bg-pack-cream/60 border border-pack-border rounded-xl pl-7 pr-3 py-2.5 text-sm font-bold text-pack-navy focus:outline-none focus:border-pack-navy focus:bg-white transition-all" />
+                      </div>
+                      <div class="flex items-center gap-1">
+                        <button type="button" onclick="setQuickAmount(10)" class="px-2 py-2 text-xs font-bold rounded-lg border border-pack-border bg-pack-cream hover:bg-pack-gold/20 text-pack-navy transition-colors cursor-pointer">$10</button>
+                        <button type="button" onclick="setQuickAmount(25)" class="px-2 py-2 text-xs font-bold rounded-lg border border-pack-border bg-pack-cream hover:bg-pack-gold/20 text-pack-navy transition-colors cursor-pointer">$25</button>
+                        <button type="button" onclick="setQuickAmount(55)" class="px-2 py-2 text-xs font-bold rounded-lg border border-pack-navy bg-pack-navy text-white transition-colors cursor-pointer">$55</button>
+                        <button type="button" onclick="setQuickAmount(80)" class="px-2 py-2 text-xs font-bold rounded-lg border border-pack-border bg-pack-cream hover:bg-pack-gold/20 text-pack-navy transition-colors cursor-pointer">$80</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="pay-notes" class="block text-xs font-bold uppercase tracking-wider text-pack-navy mb-1.5">Optional Notes</label>
+                  <input type="text" id="pay-notes" maxlength="200" placeholder="e.g. Sibling names, event details, or memo notes..." class="w-full bg-pack-cream/60 border border-pack-border rounded-xl px-3.5 py-2.5 text-sm text-pack-dark placeholder-pack-dark/40 focus:outline-none focus:border-pack-navy focus:bg-white transition-all" />
+                </div>
+
+                <div id="payment-form-error" class="hidden p-3.5 bg-red-50 border border-red-200 rounded-xl text-center text-xs font-bold text-red-700"></div>
+
+                <button
+                  type="submit"
+                  id="pay-submit-btn"
+                  class="w-full py-3.5 bg-pack-gold hover:bg-pack-orange text-pack-dark font-heading font-extrabold text-sm sm:text-base rounded-2xl shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                >
+                  <span>Log Payment &amp; Generate Venmo Link</span>
+                  <span>→</span>
+                </button>
+              </form>
+
+            </div>
+          </div>
+
+          <!-- ==================== TAB 3: TREASURER CONSOLE ==================== -->
+          <div id="panel-treasurer" role="tabpanel" aria-labelledby="tab-treasurer" hidden="until-found">
+            <div class="p-6 sm:p-8 space-y-6">
+
+              <!-- Treasurer PIN Unlock Gate -->
+              <div id="treasurer-gate" class="max-w-md mx-auto bg-pack-cream/60 border border-pack-border rounded-3xl p-6 sm:p-8 text-center space-y-5">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-pack-navy/10 text-pack-navy flex items-center justify-center border border-pack-navy/20 text-2xl">
+                  🔐
+                </div>
+                <div class="space-y-1">
+                  <h3 class="font-heading text-xl font-extrabold text-pack-navy">Treasurer Console</h3>
+                  <p class="text-xs sm:text-sm text-pack-dark/70">
+                    Enter the Pack Treasurer PIN to view the full ledger, record entries, and reconcile Venmo &amp; bank deposits.
+                  </p>
+                </div>
+                <form id="treasurer-pin-form" onsubmit="handleTreasurerUnlock(event)" class="space-y-3 text-left">
+                  <div class="relative">
+                    <label for="treasurer-pin-input" class="sr-only">Treasurer PIN</label>
+                    <input
+                      type="password"
+                      id="treasurer-pin-input"
+                      required
+                      autocomplete="off"
+                      placeholder="Enter Treasurer PIN..."
+                      class="w-full bg-white border border-pack-border rounded-xl px-4 py-3 pr-16 text-sm text-pack-dark focus:outline-none focus:border-pack-navy focus:ring-2 focus:ring-pack-navy/15"
+                    />
+                    <button
+                      type="button"
+                      onclick="togglePasswordVisibility('treasurer-pin-input', this)"
+                      class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-pack-navy/70 hover:text-pack-navy px-2 py-1 cursor-pointer"
+                    >
+                      Show
+                    </button>
+                  </div>
+                  <div id="treasurer-pin-error" class="hidden p-3 bg-red-50 border border-red-200 rounded-xl text-xs font-bold text-red-700 text-center"></div>
+                  <button
+                    type="submit"
+                    id="treasurer-unlock-btn"
+                    class="w-full py-3 bg-pack-navy hover:bg-pack-dark text-white font-heading font-bold text-sm rounded-xl shadow transition-all cursor-pointer disabled:opacity-60"
+                  >
+                    Unlock Treasurer Console
+                  </button>
+                </form>
+              </div>
+
+              <!-- Unlocked Treasurer Workspace -->
+              <div id="treasurer-workspace" class="hidden space-y-6">
+                
+                <!-- Console Status Header -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-pack-cream/70 border border-pack-border rounded-2xl p-4">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-pack-green"></span>
+                    <div>
+                      <div class="text-xs font-bold uppercase tracking-wider text-pack-green">Treasurer Console Unlocked</div>
+                      <div id="treasurer-ledger-meta" class="text-xs text-pack-dark/70">Loaded ledger &amp; roster</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button
+                      type="button"
+                      id="treasurer-refresh-btn"
+                      onclick="refreshTreasurerLedger()"
+                      class="px-3.5 py-2 bg-white hover:bg-pack-cream text-pack-navy border border-pack-border rounded-xl text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5"
+                    >
+                      <span>↻</span>
+                      <span>Refresh Ledger</span>
+                    </button>
+                    <button
+                      type="button"
+                      onclick="lockTreasurerConsole()"
+                      class="px-3.5 py-2 bg-white hover:bg-red-50 text-pack-dark/70 hover:text-red-700 border border-pack-border hover:border-red-200 rounded-xl text-xs font-bold transition-all cursor-pointer"
+                    >
+                      Lock
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Treasurer Notification Banner -->
+                <div id="treasurer-toast" class="hidden rounded-2xl p-4 text-xs sm:text-sm font-semibold border"></div>
+
+                <!-- Quick Roster Datalist (Populated dynamically from roster) -->
+                <datalist id="treasurer-roster-datalist"></datalist>
+                <datalist id="treasurer-category-datalist">
+                  <option value="Pack Annual Dues"></option>
+                  <option value="Pinewood Derby"></option>
+                  <option value="Campouts"></option>
+                  <option value="Recharter / Adult Fees"></option>
+                  <option value="Fundraising - Mums"></option>
+                  <option value="Advancement &amp; Awards"></option>
+                  <option value="Pack Supplies"></option>
+                  <option value="Bank Deposit / Transfer"></option>
+                  <option value="Other"></option>
+                </datalist>
+
+                <!-- Treasurer Entry Form -->
+                <form id="treasurer-entry-form" onsubmit="handleTreasurerEntry(event)" class="bg-pack-cream/50 border border-pack-border rounded-2xl p-5 sm:p-6 space-y-4">
+                  <div class="flex items-center justify-between border-b border-pack-border/70 pb-3">
+                    <div>
+                      <h3 class="font-heading text-lg font-extrabold text-pack-navy">Record Ledger Entry</h3>
+                      <p class="text-xs text-pack-dark/65">Log income, expenses, assessed fees, Scout credits, or transfers directly to the ledger.</p>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <div>
+                      <label for="tr-type" class="block text-xs font-bold uppercase tracking-wider text-pack-navy mb-1">Type *</label>
+                      <select id="tr-type" required class="w-full bg-white border border-pack-border rounded-xl px-3 py-2.5 text-sm text-pack-dark focus:outline-none focus:border-pack-navy">
+                        <option value="Income">Income</option>
+                        <option value="Expense">Expense</option>
+                        <option value="Fee_Assessed">Fee_Assessed</option>
+                        <option value="Scout_Credit">Scout_Credit</option>
+                        <option value="Transfer">Transfer</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label for="tr-category" class="block text-xs font-bold uppercase tracking-wider text-pack-navy mb-1">Category *</label>
+                      <input type="text" id="tr-category" list="treasurer-category-datalist" required placeholder="e.g. Pack Annual Dues" class="w-full bg-white border border-pack-border rounded-xl px-3 py-2.5 text-sm text-pack-dark focus:outline-none focus:border-pack-navy" />
+                    </div>
+
+                    <div>
+                      <label for="tr-method" class="block text-xs font-bold uppercase tracking-wider text-pack-navy mb-1">Method *</label>
+                      <select id="tr-method" required class="w-full bg-white border border-pack-border rounded-xl px-3 py-2.5 text-sm text-pack-dark focus:outline-none focus:border-pack-navy">
+                        <option value="Venmo">Venmo</option>
+                        <option value="Cash">Cash</option>
+                        <option value="Check">Check</option>
+                        <option value="Debit Card">Debit Card</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                        <option value="Credit">Scout Credit</option>
+                        <option value="Assessment">Fee Assessment</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label for="tr-amount" class="block text-xs font-bold uppercase tracking-wider text-pack-navy mb-1">Gross Amount ($) *</label>
+                      <input type="number" id="tr-amount" required min="0.01" step="0.01" placeholder="0.00" class="w-full bg-white border border-pack-border rounded-xl px-3 py-2.5 text-sm font-bold text-pack-navy focus:outline-none focus:border-pack-navy" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <div>
+                      <label for="tr-scout" class="block text-xs font-bold uppercase tracking-wider text-pack-navy mb-1">Scout / Adult (Roster)</label>
+                      <input type="text" id="tr-scout" list="treasurer-roster-datalist" placeholder="Type to search roster..." class="w-full bg-white border border-pack-border rounded-xl px-3 py-2.5 text-sm text-pack-dark focus:outline-none focus:border-pack-navy" />
+                    </div>
+
+                    <div>
+                      <label for="tr-payer" class="block text-xs font-bold uppercase tracking-wider text-pack-navy mb-1">Payer / Payee</label>
+                      <input type="text" id="tr-payer" placeholder="Parent name or vendor" class="w-full bg-white border border-pack-border rounded-xl px-3 py-2.5 text-sm text-pack-dark focus:outline-none focus:border-pack-navy" />
+                    </div>
+
+                    <div>
+                      <label for="tr-event" class="block text-xs font-bold uppercase tracking-wider text-pack-navy mb-1">Event</label>
+                      <input type="text" id="tr-event" placeholder="e.g. Pinewood Derby 2027" class="w-full bg-white border border-pack-border rounded-xl px-3 py-2.5 text-sm text-pack-dark focus:outline-none focus:border-pack-navy" />
+                    </div>
+
+                    <div>
+                      <label for="tr-status" class="block text-xs font-bold uppercase tracking-wider text-pack-navy mb-1">Status *</label>
+                      <select id="tr-status" required class="w-full bg-white border border-pack-border rounded-xl px-3 py-2.5 text-sm text-pack-dark focus:outline-none focus:border-pack-navy">
+                        <option value="Cleared_Venmo">Cleared_Venmo</option>
+                        <option value="Pending_Venmo">Pending_Venmo</option>
+                        <option value="Deposited_Bank">Deposited_Bank</option>
+                        <option value="Cleared_Bank">Cleared_Bank</option>
+                        <option value="Applied">Applied</option>
+                        <option value="Open">Open</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col sm:flex-row gap-3">
+                    <div class="flex-1">
+                      <label for="tr-notes" class="block text-xs font-bold uppercase tracking-wider text-pack-navy mb-1">Notes</label>
+                      <input type="text" id="tr-notes" maxlength="250" placeholder="Receipt #, check #, or reconciliation notes..." class="w-full bg-white border border-pack-border rounded-xl px-3.5 py-2.5 text-sm text-pack-dark focus:outline-none focus:border-pack-navy" />
+                    </div>
+                    <div class="sm:self-end">
+                      <button
+                        type="submit"
+                        id="tr-submit-btn"
+                        class="w-full sm:w-auto px-6 py-2.5 bg-pack-green hover:bg-green-700 text-white font-heading font-bold text-sm rounded-xl shadow transition-all cursor-pointer disabled:opacity-60 whitespace-nowrap"
+                      >
+                        + Record Entry
+                      </button>
+                    </div>
+                  </div>
+                </form>
+
+                <!-- Ledger Transactions Filter & Table -->
+                <div class="space-y-3">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <h3 id="ledger-table-heading" class="font-heading text-lg font-extrabold text-pack-navy">Pack Transactions Ledger</h3>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <input
+                        type="search"
+                        id="ledger-search-input"
+                        oninput="renderTreasurerTransactions()"
+                        placeholder="Filter by name, ID, category..."
+                        class="bg-pack-cream/60 border border-pack-border rounded-xl px-3.5 py-2 text-xs text-pack-dark focus:outline-none focus:border-pack-navy focus:bg-white"
+                      />
+                      <select
+                        id="ledger-status-filter"
+                        onchange="renderTreasurerTransactions()"
+                        class="bg-pack-cream/60 border border-pack-border rounded-xl px-3 py-2 text-xs font-semibold text-pack-navy focus:outline-none focus:border-pack-navy"
+                      >
+                        <option value="ALL">All Statuses</option>
+                        <option value="PENDING">Pending Only</option>
+                        <option value="Cleared_Venmo">Cleared_Venmo</option>
+                        <option value="Deposited_Bank">Deposited_Bank</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div tabindex="0" role="region" aria-labelledby="ledger-table-heading" class="table-wrapper">
+                    <table class="responsive-table ledger-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Date</th>
+                          <th scope="col">Txn ID</th>
+                          <th scope="col">Type</th>
+                          <th scope="col">Category / Event</th>
+                          <th scope="col">Scout / Payer</th>
+                          <th scope="col">Method</th>
+                          <th scope="col">Amount</th>
+                          <th scope="col">Status</th>
+                          <th scope="col">Reconcile</th>
+                        </tr>
+                      </thead>
+                      <tbody id="treasurer-txns-tbody"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+
+        </section>
 
         <!-- ================= CARD 1: WELCOME TO SCOUTING HANDBOOK ================= -->
         <div class="bg-white rounded-3xl overflow-hidden shadow-md border border-pack-border hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
@@ -712,200 +1482,6 @@
         </div>
       </div>
 
-      <!-- ================= PAYMENT MODAL DIALOG ================= -->
-      <div 
-        id="payment-modal" 
-        class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-xs transition-opacity duration-300"
-        onclick="handleModalBackdropClick(event)"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="payment-modal-title"
-      >
-        <div class="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-pack-border overflow-hidden my-auto max-h-[90vh] flex flex-col" onclick="event.stopPropagation()">
-          
-          <!-- Modal Header -->
-          <div class="px-6 py-4 bg-pack-cream border-b border-pack-border flex items-center justify-between flex-shrink-0">
-            <div class="flex items-center gap-2.5">
-              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#008CFF]/15 text-[#008CFF] text-base">💳</span>
-              <div>
-                <h3 id="payment-modal-title" class="font-heading font-bold text-pack-navy text-lg leading-tight">Pay Pack Dues &amp; Activity Fees</h3>
-                <p class="text-[11px] text-pack-dark/60">Official Pack 170 Treasury &amp; Venmo Logger</p>
-              </div>
-            </div>
-            <button 
-              type="button" 
-              onclick="closePaymentModal()" 
-              class="text-pack-dark/60 hover:text-pack-navy hover:bg-pack-border/40 p-2 rounded-full transition-colors"
-              aria-label="Close payment dialog"
-            >
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
-          </div>
-
-          <!-- Modal Scrollable Content -->
-          <div class="p-6 sm:p-8 overflow-y-auto flex-1">
-            
-            <!-- SUCCESS SCREEN (Hidden until submitted) -->
-            <div id="payment-success-screen" class="hidden text-center py-6 space-y-5 bg-pack-cream/50 rounded-2xl p-6 border border-pack-border">
-              <div class="w-14 h-14 bg-pack-green/20 text-pack-green rounded-full flex items-center justify-center mx-auto text-2xl font-bold">
-                ✓
-              </div>
-              <div class="space-y-1">
-                <h3 class="font-heading text-2xl font-extrabold text-pack-navy">Payment Details Logged!</h3>
-                <p class="text-xs text-pack-dark/70">
-                  Your payment record has been registered in the Pack 170 Treasury database.
-                </p>
-              </div>
-
-              <div class="bg-white border border-pack-border rounded-2xl p-5 max-w-md mx-auto text-left space-y-3 shadow-xs">
-                <div class="text-[11px] uppercase text-pack-gold font-bold tracking-wider">Step 2: Complete Payment in Venmo</div>
-                
-                <div class="text-xs flex justify-between border-b border-pack-border/60 pb-2">
-                  <span class="text-pack-dark/70">Scout / Family:</span>
-                  <strong id="receipt-scout-name" class="text-pack-navy text-right">Scout Name</strong>
-                </div>
-                <div class="text-xs flex justify-between border-b border-pack-border/60 pb-2">
-                  <span class="text-pack-dark/70">Purpose:</span>
-                  <strong id="receipt-purpose" class="text-pack-navy text-right">Pack Dues</strong>
-                </div>
-                <div class="text-xs flex justify-between border-b border-pack-border/60 pb-2">
-                  <span class="text-pack-dark/70">Total Due:</span>
-                  <strong id="receipt-total" class="text-pack-green text-base font-heading">$55.00</strong>
-                </div>
-                <div class="text-xs flex justify-between border-b border-pack-border/60 pb-2">
-                  <span class="text-pack-dark/70">Venmo Account:</span>
-                  <a href="https://venmo.com/CubScoutPack-Unionville" target="_blank" rel="noopener noreferrer" class="text-[#008CFF] underline font-bold">@CubScoutPack-Unionville</a>
-                </div>
-
-                <div>
-                  <label class="block text-xs font-bold text-pack-dark/80 mb-1">Required Venmo Memo (Crucial for Account Credit):</label>
-                  <div class="p-2.5 bg-pack-dark border border-pack-gold/60 rounded-xl font-mono text-pack-gold font-bold text-xs sm:text-sm flex justify-between items-center gap-2">
-                    <span id="receipt-memo" class="truncate select-all">DUES-1115-XXXX SMITH</span>
-                    <button type="button" id="copy-memo-btn" onclick="copyReceiptMemo()" class="text-xs uppercase bg-white/20 hover:bg-white/30 text-white px-3 py-1.5 rounded-lg transition-colors flex-shrink-0">
-                      Copy
-                    </button>
-                  </div>
-                </div>
-
-                <div class="pt-2">
-                  <a 
-                    id="receipt-venmo-link"
-                    href="https://venmo.com/CubScoutPack-Unionville" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#008CFF] hover:bg-[#0070CC] text-white font-heading font-extrabold text-sm rounded-xl shadow transition-all transform hover:-translate-y-0.5"
-                  >
-                    <span>Open Venmo &amp; Pay Now</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                  </a>
-                </div>
-              </div>
-
-              <p class="text-[11px] text-pack-dark/60 max-w-md mx-auto italic">
-                Our Pack Treasurer matches your Venmo payment against this database record.
-              </p>
-
-              <button type="button" onclick="resetPaymentForm()" class="text-xs font-bold text-pack-navy hover:text-pack-orange underline">
-                ← Log Another Scout Payment
-              </button>
-            </div>
-
-            <!-- PAYMENT FORM -->
-            <form id="portal-payment-form" onsubmit="submitPortalPayment(event)" class="space-y-4">
-              
-              <!-- Bot Field Honeypot for Spam Protection -->
-              <p class="hidden">
-                <label>Leave this empty: <input name="bot_field" id="pay-hp" tabindex="-1" autocomplete="off" /></label>
-              </p>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs font-bold uppercase tracking-wider text-pack-navy mb-1.5">Parent / Guardian Name *</label>
-                  <input type="text" id="pay-parent-name" required maxlength="100" placeholder="Jane Doe" class="w-full bg-pack-cream/60 border border-pack-border rounded-xl px-3.5 py-2.5 text-sm text-pack-dark placeholder-pack-dark/40 focus:outline-none focus:border-pack-navy focus:bg-white transition-all" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold uppercase tracking-wider text-pack-navy mb-1.5">Email (for Receipt) *</label>
-                  <input type="email" id="pay-parent-email" required maxlength="100" placeholder="you@example.com" class="w-full bg-pack-cream/60 border border-pack-border rounded-xl px-3.5 py-2.5 text-sm text-pack-dark placeholder-pack-dark/40 focus:outline-none focus:border-pack-navy focus:bg-white transition-all" />
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs font-bold uppercase tracking-wider text-pack-navy mb-1.5">
-                    Scout's Full Name *
-                  </label>
-                  <input type="text" id="pay-scout-name" required maxlength="100" placeholder="e.g. Leo Doe" class="w-full bg-pack-cream/60 border border-pack-border rounded-xl px-3.5 py-2.5 text-sm text-pack-dark placeholder-pack-dark/40 focus:outline-none focus:border-pack-navy focus:bg-white transition-all" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold uppercase tracking-wider text-pack-navy mb-1.5">Scout Rank / Den *</label>
-                  <select id="pay-scout-rank" required class="w-full bg-pack-cream/60 border border-pack-border rounded-xl px-3.5 py-2.5 text-sm text-pack-dark focus:outline-none focus:border-pack-navy focus:bg-white transition-all">
-                    <option value="Lions">Kindergarten (Lions)</option>
-                    <option value="Tigers">1st Grade (Tigers)</option>
-                    <option value="Wolves">2nd Grade (Wolves)</option>
-                    <option value="Bears">3rd Grade (Bears)</option>
-                    <option value="Webelos">4th Grade (Webelos)</option>
-                    <option value="Arrow of Light">5th Grade (Arrow of Light)</option>
-                    <option value="Multiple Scouts">Multiple Siblings / Scouts</option>
-                    <option value="Adult Leader">Adult Leader / Volunteer</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs font-bold uppercase tracking-wider text-pack-navy mb-1.5">Payment Purpose *</label>
-                  <select id="pay-purpose" onchange="handlePurposeChange()" required class="w-full bg-pack-cream/60 border border-pack-border rounded-xl px-3.5 py-2.5 text-sm text-pack-dark focus:outline-none focus:border-pack-navy focus:bg-white transition-all">
-                    <option value="Pack Annual Dues" selected>Pack Annual Dues ($55.00)</option>
-                    <option value="Pinewood Derby Entry Fee">Pinewood Derby Entry Fee ($5.00)</option>
-                    <option value="Fall Campout Fee">Fall Campout / Outing Fee</option>
-                    <option value="Spring Campout Fee">Spring Campout / Outing Fee</option>
-                    <option value="Pinewood Derby Kit">Pinewood Derby Extra Car ($5.00)</option>
-                    <option value="Pack T-Shirt & Gear">Pack T-Shirt &amp; Uniform Gear</option>
-                    <option value="Scout Account Contribution">Scout Account Contribution</option>
-                    <option value="Voluntary Pack Donation">Voluntary Pack Donation</option>
-                    <option value="Other Activity Fee">Other Activity / Event Fee</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label class="block text-xs font-bold uppercase tracking-wider text-pack-navy mb-1.5">Payment Amount ($) *</label>
-                  <div class="flex items-center gap-2">
-                    <div class="relative flex-1">
-                      <span class="absolute left-3 top-1/2 -translate-y-1/2 font-bold text-pack-dark/60 text-sm">$</span>
-                      <input type="number" id="pay-amount" required min="1" max="1000" step="any" value="55" class="w-full bg-pack-cream/60 border border-pack-border rounded-xl pl-7 pr-3 py-2.5 text-sm font-bold text-pack-navy focus:outline-none focus:border-pack-navy focus:bg-white transition-all" />
-                    </div>
-                    <!-- Quick Amount Selection Pills -->
-                    <div class="flex items-center gap-1">
-                      <button type="button" onclick="setQuickAmount(25)" class="px-2 py-2 text-xs font-bold rounded-lg border border-pack-border bg-pack-cream hover:bg-pack-gold/20 text-pack-navy transition-colors">$25</button>
-                      <button type="button" onclick="setQuickAmount(55)" class="px-2 py-2 text-xs font-bold rounded-lg border border-pack-navy bg-pack-navy text-white transition-colors">$55</button>
-                      <button type="button" onclick="setQuickAmount(100)" class="px-2 py-2 text-xs font-bold rounded-lg border border-pack-border bg-pack-cream hover:bg-pack-gold/20 text-pack-navy transition-colors">$100</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-pack-navy mb-1.5">Optional Notes / Details</label>
-                <input type="text" id="pay-notes" maxlength="200" placeholder="e.g. Sibling notes, uniform size, or dietary info..." class="w-full bg-pack-cream/60 border border-pack-border rounded-xl px-3.5 py-2.5 text-sm text-pack-dark placeholder-pack-dark/40 focus:outline-none focus:border-pack-navy focus:bg-white transition-all" />
-              </div>
-
-              <div id="payment-form-error" class="hidden p-3 bg-red-500/10 border border-red-500/30 rounded-xl text-center text-xs font-bold text-red-700"></div>
-
-              <button 
-                type="submit" 
-                id="pay-submit-btn" 
-                class="w-full py-3.5 bg-pack-gold hover:bg-pack-orange text-pack-dark font-heading font-extrabold text-sm sm:text-base rounded-2xl shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2"
-              >
-                <span>Log Payment &amp; Open Venmo</span>
-                <span>→</span>
-              </button>
-            </form>
-
-          </div>
-
-        </div>
-      </div>
-
     </section>
 
   </main>
@@ -1005,44 +1581,428 @@
       }
     }
 
-    // ================= PAYMENTS & DUES SYSTEM =================
-    const PAYMENTS_API_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzUsB4u0EmtFZr_uHpD9D2E2dVGONHf_dRF9IVJVE8pNiLjmm0fympd-GqFXOKg7hv6/exec';
+    // ================= UNIFIED FAMILY ACCOUNT & TREASURY PORTAL =================
+    // Verified Pack 170 Treasury & Family Lookup Web App endpoint
+    const TREASURY_API_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzUsB4u0EmtFZr_uHpD9D2E2dVGONHf_dRF9IVJVE8pNiLjmm0fympd-GqFXOKg7hv6/exec';
 
-    function openPaymentModal(presetPurpose) {
-      const modal = document.getElementById('payment-modal');
-      if (presetPurpose) {
-        const purposeSelect = document.getElementById('pay-purpose');
-        if (purposeSelect) {
-          purposeSelect.value = presetPurpose;
-          handlePurposeChange();
+    let lastLookupData = null;
+    let lastLookupEmail = '';
+    let treasurerPin = '';
+    let treasurerTransactions = [];
+    let treasurerRoster = [];
+
+    // ---- Shared Utilities ----
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatCurrency(val) {
+      const num = Number(val);
+      if (isNaN(num)) return '$0.00';
+      const sign = num < 0 ? '-' : '';
+      return `${sign}$${Math.abs(num).toFixed(2)}`;
+    }
+
+    function formatDateShort(val) {
+      if (!val) return '—';
+      const d = new Date(val);
+      if (isNaN(d.getTime())) return String(val);
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function sanitizeForSheet(str) {
+      if (!str) return '';
+      let clean = String(str).trim();
+      if (/^[=+\-@\t\r]/.test(clean)) {
+        clean = "'" + clean;
+      }
+      return clean;
+    }
+
+    function statusBadgeHtml(status) {
+      const raw = String(status || '—');
+      const s = raw.toLowerCase();
+      let cls = 'bg-gray-100 text-gray-700 border-gray-200';
+      if (s.includes('paid') || s.includes('current') || s.includes('cleared') || s.includes('deposited') || s.includes('applied')) {
+        cls = 'bg-emerald-50 text-pack-green border-emerald-200';
+      } else if (s.includes('credit')) {
+        cls = 'bg-teal-50 text-pack-teal border-teal-200';
+      } else if (s.includes('pending')) {
+        cls = 'bg-amber-50 text-amber-800 border-amber-200';
+      } else if (s.includes('due') || s.includes('overdue') || s.includes('owed') || s.includes('open')) {
+        cls = 'bg-orange-50 text-pack-orange border-orange-200';
+      }
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${cls}">${escapeHtml(raw.replace(/_/g, ' '))}</span>`;
+    }
+
+    async function treasuryGet(params) {
+      const url = new URL(TREASURY_API_ENDPOINT);
+      Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
+      const res = await fetch(url.toString(), { cache: 'no-store' });
+      if (!res.ok) throw new Error(`Server returned HTTP ${res.status}`);
+      return await res.json();
+    }
+
+    async function treasuryPost(payload) {
+      const res = await fetch(TREASURY_API_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error(`Server returned HTTP ${res.status}`);
+      return await res.json();
+    }
+
+    // ---- Accessible Tab Controller (per modern-web-guidance: tabs) ----
+    function initTreasuryTabs() {
+      const tablist = document.getElementById('treasury-tablist');
+      if (!tablist) return;
+      const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+      const panels = tabs.map(t => document.getElementById(t.dataset.panel)).filter(Boolean);
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => selectTreasuryTab(tab.id));
+        tab.addEventListener('keydown', (e) => {
+          const idx = tabs.indexOf(tab);
+          let nextIdx = -1;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = tabs.length - 1;
+          if (nextIdx >= 0) {
+            e.preventDefault();
+            tabs[nextIdx].focus();
+          }
+        });
+      });
+
+      // Keep tab selection in sync when browser Find-in-Page opens a hidden="until-found" panel
+      panels.forEach(panel => {
+        panel.addEventListener('beforematch', () => {
+          const tabId = panel.getAttribute('aria-labelledby');
+          if (tabId) selectTreasuryTab(tabId, { scrollTab: true });
+        });
+      });
+
+      // Scroll-fade fallback when scroll-driven animations are not supported
+      if (!CSS.supports('animation-timeline', 'scroll()') && tabs.length > 0) {
+        const first = tabs[0];
+        const last = tabs[tabs.length - 1];
+        const observer = new IntersectionObserver(entries => {
+          for (const { target, intersectionRatio } of entries) {
+            tablist.classList.toggle(target === first ? 'more-start' : 'more-end', intersectionRatio < 1);
+          }
+        }, { root: tablist, threshold: 1, rootMargin: '1px' });
+        observer.observe(first);
+        observer.observe(last);
+      }
+    }
+
+    function selectTreasuryTab(tabId, options = {}) {
+      const tablist = document.getElementById('treasury-tablist');
+      if (!tablist) return;
+      const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+      const selected = document.getElementById(tabId) || tabs[0];
+      if (!selected) return;
+
+      tabs.forEach(tab => {
+        const isSelected = tab === selected;
+        tab.setAttribute('aria-selected', String(isSelected));
+        tab.tabIndex = isSelected ? 0 : -1;
+        tab.toggleAttribute('focusgroupstart', isSelected);
+
+        const panel = document.getElementById(tab.dataset.panel);
+        if (panel) {
+          if (isSelected) {
+            panel.hidden = false;
+          } else {
+            panel.hidden = 'until-found';
+          }
+        }
+      });
+
+      if (options.scrollTab !== false && selected.scrollIntoView) {
+        try {
+          selected.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+        } catch (e) {
+          selected.scrollIntoView({ block: 'nearest', inline: 'nearest' });
         }
       }
-      if (modal) {
-        modal.classList.remove('hidden');
-        document.body.classList.add('overflow-hidden');
+    }
+
+    // Backwards-compatible shortcut used by Pinewood Derby card & #payments-derby hash
+    function openPaymentModal(presetCategory, presetAmount) {
+      selectTreasuryTab('tab-venmo');
+      resetPaymentForm(false);
+
+      if (presetCategory) {
+        const purposeSelect = document.getElementById('pay-purpose');
+        if (purposeSelect) {
+          const match = Array.from(purposeSelect.options).find(opt =>
+            opt.value.toLowerCase() === presetCategory.toLowerCase() ||
+            presetCategory.toLowerCase().includes(opt.value.toLowerCase())
+          );
+          if (match) {
+            purposeSelect.value = match.value;
+            handlePurposeChange();
+          }
+        }
+      }
+
+      if (presetAmount !== undefined && presetAmount !== null && !isNaN(Number(presetAmount))) {
+        const amtInput = document.getElementById('pay-amount');
+        if (amtInput) amtInput.value = Number(presetAmount);
+      }
+
+      const section = document.getElementById('payments');
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
 
-    function closePaymentModal() {
-      const modal = document.getElementById('payment-modal');
-      if (modal) {
-        modal.classList.add('hidden');
-        document.body.classList.remove('overflow-hidden');
+    // ==================== TAB 1: FAMILY BALANCE & CREDIT LOOKUP ====================
+    function showLookupBanner(type, message) {
+      const banner = document.getElementById('lookup-status-banner');
+      if (!banner) return;
+      banner.className = 'rounded-2xl p-4 text-sm font-semibold border ';
+      if (type === 'error') {
+        banner.classList.add('bg-red-50', 'border-red-200', 'text-red-800');
+      } else if (type === 'success') {
+        banner.classList.add('bg-emerald-50', 'border-emerald-200', 'text-pack-green');
+      } else {
+        banner.classList.add('bg-sky-50', 'border-sky-200', 'text-pack-navy');
+      }
+      banner.textContent = message;
+      banner.classList.remove('hidden');
+    }
+
+    async function handleFamilyLookup(event) {
+      if (event) event.preventDefault();
+      const emailInput = document.getElementById('lookup-email');
+      const submitBtn = document.getElementById('lookup-submit-btn');
+      const resultsBox = document.getElementById('lookup-results');
+      const banner = document.getElementById('lookup-status-banner');
+
+      const email = (emailInput?.value || '').trim();
+      if (!email) return;
+
+      if (banner) banner.classList.add('hidden');
+      const origHtml = submitBtn ? submitBtn.innerHTML : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>Looking up...</span>';
+      }
+
+      try {
+        const res = await treasuryGet({ action: 'lookup', email });
+        if (!res || res.ok === false || res.status === 'error') {
+          if (resultsBox) resultsBox.classList.add('hidden');
+          showLookupBanner('error', res?.error || res?.message || 'No matching family account was found for that email.');
+          return;
+        }
+
+        const payload = res.data || res;
+        lastLookupData = payload;
+        lastLookupEmail = email;
+
+        renderLookupResults(payload, email);
+        if (resultsBox) resultsBox.classList.remove('hidden');
+      } catch (err) {
+        console.error('Lookup failed:', err);
+        if (resultsBox) resultsBox.classList.add('hidden');
+        showLookupBanner('error', 'Unable to reach the Pack 170 Treasury service right now. Please try again in a moment.');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = origHtml;
+        }
       }
     }
 
-    function handleModalBackdropClick(event) {
-      if (event.target && event.target.id === 'payment-modal') {
-        closePaymentModal();
+    function renderLookupResults(data, email) {
+      const summary = data.summary || {};
+      const accounts = Array.isArray(data.accounts) ? data.accounts : [];
+      const transactions = Array.isArray(data.transactions) ? data.transactions : (Array.isArray(data.recentTransactions) ? data.recentTransactions : []);
+
+      const totalDue = Number(summary.totalDue || 0);
+      const totalCredit = Number(summary.totalCredit || 0);
+      const totalPending = Number(summary.totalPending || 0);
+
+      // Update KPI Cards
+      const dueEl = document.getElementById('kpi-total-due');
+      const dueCard = document.getElementById('kpi-due-card');
+      const dueSub = document.getElementById('kpi-due-sub');
+      if (dueEl) dueEl.textContent = formatCurrency(totalDue);
+      if (dueCard && dueSub) {
+        if (totalDue > 0) {
+          dueCard.className = 'rounded-2xl p-5 border border-pack-orange/35 bg-orange-50/70 space-y-1';
+          dueSub.textContent = 'Ready to pay via Venmo below';
+        } else {
+          dueCard.className = 'rounded-2xl p-5 border border-pack-green/30 bg-emerald-50/70 space-y-1';
+          dueSub.textContent = 'All caught up — no balance due!';
+        }
+      }
+
+      const creditEl = document.getElementById('kpi-total-credit');
+      if (creditEl) creditEl.textContent = formatCurrency(totalCredit);
+
+      const pendingEl = document.getElementById('kpi-total-pending');
+      if (pendingEl) pendingEl.textContent = formatCurrency(totalPending);
+
+      const activeEmailEl = document.getElementById('lookup-active-email');
+      if (activeEmailEl) activeEmailEl.textContent = email;
+
+      // Show "Pay Balance Due via Venmo" button only when totalDue > 0
+      const payBalBtn = document.getElementById('pay-balance-venmo-btn');
+      if (payBalBtn) {
+        payBalBtn.classList.toggle('hidden', !(totalDue > 0));
+      }
+
+      // Render Accounts Breakdown Table
+      const accTbody = document.getElementById('lookup-accounts-tbody');
+      if (accTbody) {
+        if (accounts.length === 0) {
+          accTbody.innerHTML = '<tr><td colspan="9" class="text-center py-6 text-pack-dark/60">No matched accounts found.</td></tr>';
+        } else {
+          accTbody.innerHTML = accounts.map(acc => {
+            const netDue = Number(acc.netBalanceDue || 0);
+            const netClass = netDue > 0 ? 'font-extrabold text-pack-orange' : (netDue < 0 ? 'font-bold text-pack-teal' : 'font-bold text-pack-green');
+            return `
+              <tr>
+                <th scope="row">${escapeHtml(acc.name || '—')}</th>
+                <td>${escapeHtml(acc.roleOrDen || '—')}</td>
+                <td>${formatCurrency(acc.annualDues)}</td>
+                <td>${formatCurrency(acc.eventFees)}</td>
+                <td class="text-pack-green font-semibold">${formatCurrency(acc.fundraisingCredits)}</td>
+                <td>${formatCurrency(acc.paymentsCleared)}</td>
+                <td class="text-amber-800">${formatCurrency(acc.paymentsPending)}</td>
+                <td class="${netClass}">${formatCurrency(netDue)}</td>
+                <td>${statusBadgeHtml(acc.accountStatus)}</td>
+              </tr>
+            `;
+          }).join('');
+        }
+      }
+
+      // Render Recent Transactions Table
+      const txnTbody = document.getElementById('lookup-txns-tbody');
+      if (txnTbody) {
+        if (transactions.length === 0) {
+          txnTbody.innerHTML = '<tr><td colspan="7" class="text-center py-6 text-pack-dark/60">No recent transactions recorded yet.</td></tr>';
+        } else {
+          txnTbody.innerHTML = transactions.map(t => {
+            const dateStr = formatDateShort(t.date || t.timestamp || t.createdAt);
+            const accountName = t.scoutOrAdult || t.scoutName || t.name || '—';
+            const category = t.category || t.purpose || t.event || '—';
+            const typeMethod = [t.type, t.method].filter(Boolean).join(' • ') || '—';
+            const amt = t.grossAmount !== undefined ? t.grossAmount : (t.amount !== undefined ? t.amount : 0);
+            const memo = t.notes || t.venmoMemo || t.memo || '—';
+            return `
+              <tr>
+                <th scope="row">${escapeHtml(dateStr)}</th>
+                <td class="font-semibold">${escapeHtml(accountName)}</td>
+                <td>${escapeHtml(category)}</td>
+                <td>${escapeHtml(typeMethod.replace(/_/g, ' '))}</td>
+                <td class="font-bold text-pack-navy">${formatCurrency(amt)}</td>
+                <td>${statusBadgeHtml(t.status)}</td>
+                <td class="max-w-xs truncate" title="${escapeHtml(memo)}">${escapeHtml(memo)}</td>
+              </tr>
+            `;
+          }).join('');
+        }
       }
     }
 
-    // Close on Escape key
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') {
-        closePaymentModal();
+    function mapDenToRankOption(roleOrDen) {
+      const s = String(roleOrDen || '').toLowerCase();
+      if (s.includes('lion')) return 'Lion';
+      if (s.includes('tiger')) return 'Tiger';
+      if (s.includes('wolf') || s.includes('wolves')) return 'Wolf';
+      if (s.includes('bear')) return 'Bear';
+      if (s.includes('webelos')) return 'Webelos';
+      if (s.includes('aol') || s.includes('arrow')) return 'AOL';
+      if (s.includes('adult') || s.includes('leader') || s.includes('committee') || s.includes('cubmaster')) return 'Adult Leader';
+      return '';
+    }
+
+    function prefillVenmoFromLookup() {
+      if (!lastLookupData) return;
+      const summary = lastLookupData.summary || {};
+      const accounts = Array.isArray(lastLookupData.accounts) ? lastLookupData.accounts : [];
+      const totalDue = Number(summary.totalDue || 0);
+
+      // Find accounts with a balance due (fallback to all matched accounts)
+      const owedAccounts = accounts.filter(a => Number(a.netBalanceDue || 0) > 0);
+      const targetAccounts = owedAccounts.length > 0 ? owedAccounts : accounts;
+      const scoutNames = targetAccounts.map(a => a.name).filter(Boolean).join(', ');
+      const primaryRank = targetAccounts.length > 0 ? mapDenToRankOption(targetAccounts[0].roleOrDen) : '';
+
+      resetPaymentForm(false);
+
+      const emailField = document.getElementById('pay-parent-email');
+      const scoutField = document.getElementById('pay-scout-name');
+      const rankField = document.getElementById('pay-scout-rank');
+      const amountField = document.getElementById('pay-amount');
+      const notesField = document.getElementById('pay-notes');
+
+      if (emailField && lastLookupEmail) emailField.value = lastLookupEmail;
+      if (scoutField && scoutNames) scoutField.value = scoutNames;
+      if (rankField && primaryRank) rankField.value = primaryRank;
+      if (amountField && totalDue > 0) amountField.value = totalDue.toFixed(2);
+      if (notesField) notesField.value = 'Balance due payment from Family Account Lookup';
+
+      selectTreasuryTab('tab-venmo');
+      const parentNameField = document.getElementById('pay-parent-name');
+      if (parentNameField && !parentNameField.value) {
+        parentNameField.focus();
       }
-    });
+    }
+
+    async function handleEmailStatement() {
+      const email = lastLookupEmail || (document.getElementById('lookup-email')?.value || '').trim();
+      if (!email) {
+        showLookupBanner('error', 'Please look up an email address first.');
+        return;
+      }
+
+      const btn = document.getElementById('email-statement-btn');
+      const origHtml = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>Sending Statement...</span>';
+      }
+
+      try {
+        const res = await treasuryPost({ action: 'email_statement', email });
+        if (!res || res.ok === false || res.status === 'error') {
+          showLookupBanner('error', res?.error || res?.message || 'Could not send itemized statement.');
+        } else {
+          showLookupBanner('success', res.message || `Itemized statement emailed to ${email}!`);
+        }
+      } catch (err) {
+        console.error('Email statement failed:', err);
+        showLookupBanner('error', 'Failed to send statement. Please try again in a moment.');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+    }
+
+    // ==================== TAB 2: PAY DUES / EVENT FEE VIA VENMO ====================
+    const CATEGORY_DEFAULT_AMOUNTS = {
+      'Pack Annual Dues': 55,
+      'Pinewood Derby': 10,
+      'Campouts': 25,
+      'Recharter / Adult Fees': 80
+    };
 
     function setQuickAmount(val) {
       const amtInput = document.getElementById('pay-amount');
@@ -1053,41 +2013,12 @@
     }
 
     function handlePurposeChange() {
-      const purpose = document.getElementById('pay-purpose')?.value || '';
+      const category = document.getElementById('pay-purpose')?.value || '';
       const amtInput = document.getElementById('pay-amount');
       if (!amtInput) return;
-
-      if (purpose === 'Pack Annual Dues') {
-        amtInput.value = '55';
-      } else if (purpose === 'Pinewood Derby Entry Fee' || purpose === 'Pinewood Derby Kit') {
-        amtInput.value = '5';
-      } else if (purpose === 'Voluntary Pack Donation') {
-        if (!amtInput.value || amtInput.value === '55') amtInput.value = '25';
+      if (Object.prototype.hasOwnProperty.call(CATEGORY_DEFAULT_AMOUNTS, category)) {
+        amtInput.value = String(CATEGORY_DEFAULT_AMOUNTS[category]);
       }
-    }
-
-    function sanitizeForSheet(str) {
-      if (!str) return '';
-      let clean = String(str).trim();
-      // Guard against spreadsheet formula injection (=, +, -, @, \t, \r)
-      if (/^[=+\-@\t\r]/.test(clean)) {
-        clean = "'" + clean;
-      }
-      return clean;
-    }
-
-    function generateRefCode(scoutName) {
-      const now = new Date();
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const dd = String(now.getDate()).padStart(2, '0');
-      const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
-      
-      let lastName = 'SCOUT';
-      if (scoutName) {
-        const parts = scoutName.trim().split(/\s+/);
-        lastName = (parts.length > 1 ? parts[parts.length - 1] : parts[0]).toUpperCase().replace(/[^A-Z]/g, '');
-      }
-      return `DUES-${mm}${dd}-${rand} ${lastName}`;
     }
 
     async function submitPortalPayment(event) {
@@ -1097,23 +2028,19 @@
       if (errBox) errBox.classList.add('hidden');
 
       // Bot honeypot check
-      const hp = document.getElementById('pay-hp')?.value;
-      if (hp) {
-        console.warn('Bot submission blocked.');
-        return;
-      }
+      if (document.getElementById('pay-hp')?.value) return;
 
       const parentName = document.getElementById('pay-parent-name')?.value.trim();
-      const parentEmail = document.getElementById('pay-parent-email')?.value.trim();
+      const email = document.getElementById('pay-parent-email')?.value.trim();
       const scoutName = document.getElementById('pay-scout-name')?.value.trim();
-      const scoutRank = document.getElementById('pay-scout-rank')?.value || 'Pack Scout';
-      const purpose = document.getElementById('pay-purpose')?.value || 'Pack Dues';
-      const amountVal = parseFloat(document.getElementById('pay-amount')?.value || '0');
+      const rank = document.getElementById('pay-scout-rank')?.value || 'Lion';
+      const category = document.getElementById('pay-purpose')?.value || 'Pack Annual Dues';
+      const amount = parseFloat(document.getElementById('pay-amount')?.value || '0');
       const notes = document.getElementById('pay-notes')?.value.trim() || '';
 
-      if (!parentName || !parentEmail || !scoutName || isNaN(amountVal) || amountVal <= 0) {
+      if (!parentName || !email || !scoutName || isNaN(amount) || amount <= 0) {
         if (errBox) {
-          errBox.textContent = 'Please fill out all required fields with a valid payment amount.';
+          errBox.textContent = 'Please complete all required fields with a valid payment amount.';
           errBox.classList.remove('hidden');
         }
         return;
@@ -1123,77 +2050,66 @@
       const origBtnHtml = submitBtn ? submitBtn.innerHTML : '';
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.innerHTML = `
-          <svg class="animate-spin -ml-1 mr-2 h-5 w-5 text-pack-dark" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-          </svg>
-          <span>Logging Payment to Treasury...</span>
-        `;
+        submitBtn.innerHTML = '<span>Logging Payment to Treasury...</span>';
       }
-
-      const memo = generateRefCode(scoutName);
-      const formattedTotal = `$${amountVal.toFixed(2)}`;
 
       const payload = {
         action: 'recordPayment',
-        timestamp: new Date().toISOString(),
-        paymentId: memo.split(' ')[0],
         parentName: sanitizeForSheet(parentName),
-        email: sanitizeForSheet(parentEmail),
+        email: sanitizeForSheet(email),
         scoutName: sanitizeForSheet(scoutName),
-        rank: sanitizeForSheet(scoutRank),
-        category: sanitizeForSheet(purpose),
-        amount: amountVal,
-        venmoMemo: sanitizeForSheet(memo),
-        notes: sanitizeForSheet(notes),
-        status: 'Pending Venmo Transfer'
+        rank: sanitizeForSheet(rank),
+        category: sanitizeForSheet(category),
+        amount: amount,
+        notes: sanitizeForSheet(notes)
       };
 
       try {
-        // Send asynchronously to Google Apps Script. mode: 'no-cors' safely handles Apps Script redirect.
-        await fetch(PAYMENTS_API_ENDPOINT, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: {
-            'Content-Type': 'text/plain;charset=utf-8'
-          },
-          body: JSON.stringify(payload)
-        });
+        const res = await treasuryPost(payload);
+        if (!res || res.ok === false || res.status === 'error') {
+          throw new Error(res?.error || res?.message || 'Unable to log payment.');
+        }
+
+        const data = res.data || res;
+        const paymentId = data.paymentId || res.paymentId || 'LOGGED';
+        const venmoMemo = data.venmoMemo || res.venmoMemo || `${paymentId} ${scoutName}`;
+        const venmoUrl = data.venmoUrl || res.venmoUrl || `https://venmo.com/CubScoutPack-Unionville?txn=pay&note=${encodeURIComponent(venmoMemo)}&amount=${amount.toFixed(2)}`;
+
+        const pidEl = document.getElementById('receipt-payment-id');
+        if (pidEl) pidEl.textContent = paymentId;
+
+        const scoutEl = document.getElementById('receipt-scout-name');
+        if (scoutEl) scoutEl.textContent = `${scoutName} (${rank})`;
+
+        const purposeEl = document.getElementById('receipt-purpose');
+        if (purposeEl) purposeEl.textContent = category;
+
+        const totalEl = document.getElementById('receipt-total');
+        if (totalEl) totalEl.textContent = formatCurrency(amount);
+
+        const memoEl = document.getElementById('receipt-memo');
+        if (memoEl) memoEl.textContent = venmoMemo;
+
+        const venmoLink = document.getElementById('receipt-venmo-link');
+        if (venmoLink) venmoLink.href = venmoUrl;
+
+        document.getElementById('portal-payment-form')?.classList.add('hidden');
+        const successScreen = document.getElementById('payment-success-screen');
+        if (successScreen) {
+          successScreen.classList.remove('hidden');
+          successScreen.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
       } catch (err) {
-        console.warn('Network log warning (submission still logged locally):', err);
-      }
-
-      // Populate Success Screen
-      const scoutEl = document.getElementById('receipt-scout-name');
-      if (scoutEl) scoutEl.textContent = `${scoutName} (${scoutRank})`;
-
-      const purposeEl = document.getElementById('receipt-purpose');
-      if (purposeEl) purposeEl.textContent = purpose;
-
-      const totalEl = document.getElementById('receipt-total');
-      if (totalEl) totalEl.textContent = formattedTotal;
-
-      const memoEl = document.getElementById('receipt-memo');
-      if (memoEl) memoEl.textContent = memo;
-
-      const venmoLink = document.getElementById('receipt-venmo-link');
-      if (venmoLink) {
-        const venmoUrl = `https://venmo.com/CubScoutPack-Unionville?txn=pay&note=${encodeURIComponent(memo)}&amount=${amountVal.toFixed(2)}`;
-        venmoLink.href = venmoUrl;
-      }
-
-      // Switch views
-      document.getElementById('portal-payment-form')?.classList.add('hidden');
-      const successScreen = document.getElementById('payment-success-screen');
-      if (successScreen) {
-        successScreen.classList.remove('hidden');
-        successScreen.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = origBtnHtml;
+        console.error('Payment submission error:', err);
+        if (errBox) {
+          errBox.textContent = err.message || 'Could not log payment. Please check your connection and try again.';
+          errBox.classList.remove('hidden');
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = origBtnHtml;
+        }
       }
     }
 
@@ -1219,24 +2135,277 @@
       }
     }
 
-    function resetPaymentForm() {
+    function resetPaymentForm(clearFields = true) {
       document.getElementById('payment-success-screen')?.classList.add('hidden');
+      document.getElementById('payment-form-error')?.classList.add('hidden');
       const form = document.getElementById('portal-payment-form');
       if (form) {
-        form.reset();
+        if (clearFields) form.reset();
         form.classList.remove('hidden');
       }
-      const amtInput = document.getElementById('pay-amount');
-      if (amtInput) amtInput.value = '55';
+      if (clearFields) {
+        const amtInput = document.getElementById('pay-amount');
+        if (amtInput) amtInput.value = '55';
+      }
+    }
+
+    // ==================== TAB 3: TREASURER CONSOLE ====================
+    function showTreasurerToast(type, message) {
+      const toast = document.getElementById('treasurer-toast');
+      if (!toast) return;
+      toast.className = 'rounded-2xl p-4 text-xs sm:text-sm font-semibold border ';
+      if (type === 'error') {
+        toast.classList.add('bg-red-50', 'border-red-200', 'text-red-800');
+      } else {
+        toast.classList.add('bg-emerald-50', 'border-emerald-200', 'text-pack-green');
+      }
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+    }
+
+    async function handleTreasurerUnlock(event) {
+      if (event) event.preventDefault();
+      const pinInput = document.getElementById('treasurer-pin-input');
+      const errBox = document.getElementById('treasurer-pin-error');
+      const btn = document.getElementById('treasurer-unlock-btn');
+
+      const pin = (pinInput?.value || '').trim();
+      if (!pin) return;
+
+      if (errBox) errBox.classList.add('hidden');
+      const origText = btn ? btn.textContent : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Verifying PIN & Loading Ledger...';
+      }
+
+      try {
+        const res = await treasuryGet({ action: 'ledger', pin });
+        if (!res || res.ok === false || res.status === 'error') {
+          throw new Error(res?.error || res?.message || 'Invalid Treasurer PIN.');
+        }
+
+        treasurerPin = pin;
+        if (pinInput) pinInput.value = '';
+        applyTreasurerLedgerData(res.data || res);
+
+        document.getElementById('treasurer-gate')?.classList.add('hidden');
+        document.getElementById('treasurer-workspace')?.classList.remove('hidden');
+      } catch (err) {
+        if (errBox) {
+          errBox.textContent = err.message || 'Invalid Treasurer PIN.';
+          errBox.classList.remove('hidden');
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
+      }
+    }
+
+    async function refreshTreasurerLedger() {
+      if (!treasurerPin) return;
+      const btn = document.getElementById('treasurer-refresh-btn');
+      if (btn) btn.disabled = true;
+
+      try {
+        const res = await treasuryGet({ action: 'ledger', pin: treasurerPin });
+        if (!res || res.ok === false || res.status === 'error') {
+          throw new Error(res?.error || res?.message || 'Failed to refresh ledger.');
+        }
+        applyTreasurerLedgerData(res.data || res);
+      } catch (err) {
+        showTreasurerToast('error', err.message || 'Could not refresh ledger.');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function lockTreasurerConsole() {
+      treasurerPin = '';
+      treasurerTransactions = [];
+      treasurerRoster = [];
+      document.getElementById('treasurer-workspace')?.classList.add('hidden');
+      document.getElementById('treasurer-gate')?.classList.remove('hidden');
+      document.getElementById('treasurer-toast')?.classList.add('hidden');
+    }
+
+    function applyTreasurerLedgerData(data) {
+      treasurerRoster = Array.isArray(data.roster) ? data.roster : [];
+      treasurerTransactions = Array.isArray(data.transactions) ? data.transactions : [];
+
+      // Populate Scout/Adult <datalist>
+      const datalist = document.getElementById('treasurer-roster-datalist');
+      if (datalist) {
+        const names = treasurerRoster.map(item => {
+          if (typeof item === 'string') return item;
+          return item.name || item.fullName || [item.firstName, item.lastName].filter(Boolean).join(' ') || '';
+        }).filter(Boolean);
+        const uniqueNames = Array.from(new Set(names)).sort();
+        datalist.innerHTML = uniqueNames.map(n => `<option value="${escapeHtml(n)}"></option>`).join('');
+      }
+
+      const meta = document.getElementById('treasurer-ledger-meta');
+      if (meta) {
+        meta.textContent = `${treasurerTransactions.length} transactions • ${treasurerRoster.length} roster accounts`;
+      }
+
+      renderTreasurerTransactions();
+    }
+
+    function renderTreasurerTransactions() {
+      const tbody = document.getElementById('treasurer-txns-tbody');
+      if (!tbody) return;
+
+      const query = (document.getElementById('ledger-search-input')?.value || '').trim().toLowerCase();
+      const statusFilter = document.getElementById('ledger-status-filter')?.value || 'ALL';
+
+      let rows = treasurerTransactions.slice();
+      if (statusFilter === 'PENDING') {
+        rows = rows.filter(t => String(t.status || '').toLowerCase().includes('pending'));
+      } else if (statusFilter !== 'ALL') {
+        rows = rows.filter(t => String(t.status || '') === statusFilter);
+      }
+
+      if (query) {
+        rows = rows.filter(t => {
+          const hay = [
+            t.txnId, t.id, t.type, t.category, t.event, t.scoutOrAdult, t.scoutName,
+            t.payerOrPayee, t.method, t.status, t.notes
+          ].filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(query);
+        });
+      }
+
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" class="text-center py-6 text-pack-dark/60">No matching transactions found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map(t => {
+        const txnId = t.txnId || t.id || '';
+        const dateStr = formatDateShort(t.date || t.timestamp || t.createdAt);
+        const typeStr = String(t.type || '—');
+        const catEvent = [t.category, t.event].filter(Boolean).join(' • ') || '—';
+        const person = [t.scoutOrAdult || t.scoutName, t.payerOrPayee].filter(Boolean).join(' / ') || '—';
+        const method = t.method || '—';
+        const amount = t.grossAmount !== undefined ? t.grossAmount : (t.amount !== undefined ? t.amount : 0);
+        const status = String(t.status || '—');
+
+        const isCleared = status === 'Cleared_Venmo';
+        const isDeposited = status === 'Deposited_Bank';
+
+        const verifyBtn = txnId
+          ? `<button type="button" data-txn-id="${escapeHtml(txnId)}" data-new-status="Cleared_Venmo" onclick="handleReconcileTxn(this.dataset.txnId, this.dataset.newStatus, this)" ${isCleared || isDeposited ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer ${isCleared || isDeposited ? 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed' : 'bg-sky-50 hover:bg-[#008CFF] text-[#008CFF] hover:text-white border-sky-200'}">Verify</button>`
+          : '';
+        const bankBtn = txnId
+          ? `<button type="button" data-txn-id="${escapeHtml(txnId)}" data-new-status="Deposited_Bank" onclick="handleReconcileTxn(this.dataset.txnId, this.dataset.newStatus, this)" ${isDeposited ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer ${isDeposited ? 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed' : 'bg-emerald-50 hover:bg-pack-green text-pack-green hover:text-white border-emerald-200'}">To Bank</button>`
+          : '';
+
+        return `
+          <tr>
+            <th scope="row">${escapeHtml(dateStr)}</th>
+            <td class="font-mono text-xs text-pack-navy font-semibold">${escapeHtml(txnId || '—')}</td>
+            <td><span class="text-xs font-bold text-pack-dark">${escapeHtml(typeStr.replace(/_/g, ' '))}</span></td>
+            <td>${escapeHtml(catEvent)}</td>
+            <td class="font-medium">${escapeHtml(person)}</td>
+            <td>${escapeHtml(method)}</td>
+            <td class="font-extrabold ${typeStr === 'Expense' ? 'text-red-700' : 'text-pack-navy'}">${formatCurrency(amount)}</td>
+            <td>${statusBadgeHtml(status)}</td>
+            <td>
+              <div class="inline-flex items-center gap-1.5">
+                ${verifyBtn}
+                ${bankBtn}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function handleTreasurerEntry(event) {
+      if (event) event.preventDefault();
+      if (!treasurerPin) return;
+
+      const btn = document.getElementById('tr-submit-btn');
+      const origText = btn ? btn.textContent : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Saving...';
+      }
+
+      const payload = {
+        action: 'treasurer_entry',
+        pin: treasurerPin,
+        type: document.getElementById('tr-type')?.value || 'Income',
+        category: sanitizeForSheet(document.getElementById('tr-category')?.value || ''),
+        method: document.getElementById('tr-method')?.value || 'Venmo',
+        payerOrPayee: sanitizeForSheet(document.getElementById('tr-payer')?.value || ''),
+        scoutOrAdult: sanitizeForSheet(document.getElementById('tr-scout')?.value || ''),
+        event: sanitizeForSheet(document.getElementById('tr-event')?.value || ''),
+        grossAmount: parseFloat(document.getElementById('tr-amount')?.value || '0'),
+        status: document.getElementById('tr-status')?.value || 'Cleared_Venmo',
+        notes: sanitizeForSheet(document.getElementById('tr-notes')?.value || '')
+      };
+
+      try {
+        const res = await treasuryPost(payload);
+        if (!res || res.ok === false || res.status === 'error') {
+          throw new Error(res?.error || res?.message || 'Failed to save ledger entry.');
+        }
+
+        document.getElementById('treasurer-entry-form')?.reset();
+        showTreasurerToast('success', res.message || `Recorded ${payload.type.replace(/_/g, ' ')} entry (${formatCurrency(payload.grossAmount)}).`);
+        await refreshTreasurerLedger();
+      } catch (err) {
+        showTreasurerToast('error', err.message || 'Could not record entry.');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
+      }
+    }
+
+    async function handleReconcileTxn(txnId, newStatus, btnEl) {
+      if (!treasurerPin || !txnId) return;
+      const origText = btnEl ? btnEl.textContent : '';
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = '...';
+      }
+
+      try {
+        const res = await treasuryPost({
+          action: 'reconcile_txn',
+          pin: treasurerPin,
+          txnId,
+          newStatus
+        });
+        if (!res || res.ok === false || res.status === 'error') {
+          throw new Error(res?.error || res?.message || 'Reconciliation failed.');
+        }
+
+        showTreasurerToast('success', res.message || `Transaction ${txnId} marked as ${newStatus.replace(/_/g, ' ')}.`);
+        await refreshTreasurerLedger();
+      } catch (err) {
+        showTreasurerToast('error', err.message || 'Could not reconcile transaction.');
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = origText;
+        }
+      }
     }
 
     // Initialize state on page load
     document.addEventListener('DOMContentLoaded', () => {
       checkPortalAuth();
+      initTreasuryTabs();
       if (window.location.hash === '#payments-derby') {
-        setTimeout(() => openPaymentModal('Pinewood Derby Entry Fee'), 300);
+        setTimeout(() => openPaymentModal('Pinewood Derby', 5), 250);
       } else if (window.location.hash === '#payments') {
-        setTimeout(() => openPaymentModal(), 300);
+        selectTreasuryTab('tab-venmo', { scrollTab: false });
       }
     });
   </script>
