@@ -80,6 +80,17 @@
         transition: block-size 0.3s ease-in-out, content-visibility 0.3s ease-in-out allow-discrete;
       }
     }
+    .committee-accordion details[open] > summary .recap-label-closed,
+    .committee-accordion details:not([open]) > summary .recap-label-open {
+      display: none;
+    }
+    .committee-accordion details[open] > summary {
+      background-color: rgba(250, 246, 238, 0.7);
+    }
+    [command="--toggle-all"][aria-expanded="true"] .expand-all-label,
+    [command="--toggle-all"][aria-expanded="false"] .collapse-all-label {
+      display: none;
+    }
 
     /* Modern accessible scrollable tablist (per tabs guidance) */
     @property --fade-start {
@@ -540,26 +551,181 @@
                 Pack Committee Meeting Corner
               </h2>
               <p class="text-sm text-pack-dark/70 max-w-2xl">
-                Parent-friendly monthly recaps of key highlights, schedule updates, and decisions from our Pack 170 Committee Meetings.
+                Parent-friendly recaps from our Pack 170 Committee calls. <strong class="text-pack-navy">Select any meeting below to expand and read the full summary.</strong>
               </p>
             </div>
-            <div class="flex-shrink-0">
+            <div class="flex flex-wrap items-center gap-2.5 flex-shrink-0">
               <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-pack-navy/5 text-pack-navy border border-pack-navy/15 text-xs font-bold">
                 <span class="w-2 h-2 rounded-full bg-pack-green"></span>
-                Latest: Nov 2026
+                Latest: Dec 2026
               </span>
+              <button
+                type="button"
+                id="committee-toggle-all-btn"
+                commandfor="committee-accordion"
+                command="--toggle-all"
+                aria-expanded="false"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white hover:bg-pack-cream text-pack-navy border border-pack-border text-xs font-bold shadow-xs transition-colors cursor-pointer"
+              >
+                <span class="expand-all-label">Expand All Recaps</span>
+                <span class="collapse-all-label">Collapse All</span>
+              </button>
             </div>
           </div>
 
-          <!-- Monthly Meeting Recaps Accordion -->
-          <div class="committee-accordion divide-y divide-pack-border/70">
+          <!-- Monthly Meeting Recaps Accordion (Collapsed by default with clear expand cues) -->
+          <div id="committee-accordion" class="committee-accordion divide-y divide-pack-border/70">
+
+            <!-- Meeting Recap #2: December 2026 (Latest) -->
+            <details class="group">
+              <summary class="px-6 sm:px-8 py-5 hover:bg-pack-cream/60 transition-colors text-pack-navy font-heading font-bold text-base sm:text-lg select-none">
+                <span class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 flex-1 min-w-0">
+                  <span class="flex flex-col gap-1 min-w-0">
+                    <span class="flex flex-wrap items-center gap-2">
+                      <span>Committee Chair Corner: December 2026 Pack 170 Recap</span>
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-sans font-bold bg-pack-green text-white">
+                        New
+                      </span>
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-sans font-bold bg-pack-gold/20 text-pack-dark border border-pack-gold/40">
+                        Dec 2026
+                      </span>
+                    </span>
+                    <span class="text-xs font-sans font-normal text-pack-dark/65">
+                      Solstice Flashlight Hike (Dec 20), January Calendar &amp; Car Cutting, Polar Cubs, AOL Crossover &amp; Parent Action Items
+                    </span>
+                  </span>
+                  <span class="inline-flex items-center gap-1 self-start sm:self-center flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-sans font-bold bg-pack-navy/5 group-hover:bg-pack-navy group-hover:text-white text-pack-navy border border-pack-navy/15 transition-colors">
+                    <span class="recap-label-closed">Read Recap</span>
+                    <span class="recap-label-open">Hide Recap</span>
+                  </span>
+                </span>
+              </summary>
+
+              <div class="px-6 sm:px-8 pb-8 pt-3 space-y-6">
+                <!-- Intro Banner -->
+                <p class="text-sm sm:text-base text-pack-dark/85 leading-relaxed bg-pack-cream/70 border border-pack-border/70 rounded-2xl p-4 sm:p-5">
+                  We had a productive Pack Committee meeting covering our recent successes, winter adventures, and big plans for the new year! Here is a quick rundown for all our pack families:
+                </p>
+
+                <!-- Topic Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+
+                  <!-- Topic 1: Looking Back at November -->
+                  <div class="rounded-2xl bg-amber-50/60 border border-amber-200/70 p-5 space-y-2.5">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg flex-shrink-0">🍂</span>
+                      <h3 class="font-heading font-bold text-pack-navy text-base leading-snug">Looking Back at November</h3>
+                    </div>
+                    <p class="text-sm text-pack-dark/80 leading-relaxed">
+                      A huge thank you to everyone who helped make our <strong>Pigeon Hill Preserve hike</strong> and <strong>gazebo decorating</strong> such fantastic experiences for our scouts!
+                    </p>
+                  </div>
+
+                  <!-- Topic 2: December Solstice Hike -->
+                  <div class="rounded-2xl bg-indigo-50/60 border border-indigo-200/70 p-5 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-indigo-100 text-pack-navy flex items-center justify-center text-lg flex-shrink-0">🔦</span>
+                        <h3 class="font-heading font-bold text-pack-navy text-base leading-snug">December Solstice Hike</h3>
+                      </div>
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pack-navy text-white">Dec 20</span>
+                    </div>
+                    <p class="text-sm text-pack-dark/80 leading-relaxed">
+                      Join us at <strong>Suburban Park</strong> for an evening flashlight hike to celebrate the solstice!
+                    </p>
+                    <p class="text-xs text-pack-dark/70 bg-white/80 rounded-xl px-3 py-2 border border-indigo-200/60">
+                      <strong>Note:</strong> The Liberty and Action badge activity has been postponed to January.
+                    </p>
+                  </div>
+
+                  <!-- Topic 3: January Planning & Pinewood Derby (Full Width Highlight) -->
+                  <div class="md:col-span-2 rounded-2xl bg-sky-50/60 border border-sky-200/80 p-5 sm:p-6 space-y-3.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-sky-100 text-pack-navy flex items-center justify-center text-lg flex-shrink-0">📅</span>
+                        <h3 class="font-heading font-bold text-pack-navy text-base sm:text-lg leading-snug">January Planning &amp; Pinewood Derby</h3>
+                      </div>
+                      <span class="inline-flex items-center px-3 py-1 rounded-full bg-pack-navy text-pack-gold text-xs font-extrabold">
+                        Save These Dates
+                      </span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div class="bg-white/90 rounded-xl p-3.5 border border-sky-200/70 flex items-start gap-3">
+                        <span class="px-2.5 py-1 rounded-lg bg-pack-teal/10 text-pack-teal font-heading font-extrabold text-xs whitespace-nowrap">Jan 9</span>
+                        <span class="text-sm text-pack-dark/85">Pack hike at <strong>Shade Swamp</strong>.</span>
+                      </div>
+                      <div class="bg-white/90 rounded-xl p-3.5 border border-sky-200/70 flex items-start gap-3">
+                        <span class="px-2.5 py-1 rounded-lg bg-pack-navy/10 text-pack-navy font-heading font-extrabold text-xs whitespace-nowrap">Jan 10</span>
+                        <span class="text-sm text-pack-dark/85">Committee meeting to prep for upcoming events.</span>
+                      </div>
+                      <div class="bg-white/90 rounded-xl p-3.5 border border-sky-200/70 flex items-start gap-3">
+                        <span class="px-2.5 py-1 rounded-lg bg-pack-orange/15 text-pack-orange font-heading font-extrabold text-xs whitespace-nowrap">Jan 17</span>
+                        <span class="text-sm text-pack-dark/85">Combined pack meeting &amp; <strong>car cutting</strong> at the community center—start gathering your woodworking tools and ideas!</span>
+                      </div>
+                      <div class="bg-white/90 rounded-xl p-3.5 border border-sky-200/70 flex items-start gap-3">
+                        <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-pack-navy font-heading font-extrabold text-xs whitespace-nowrap">Jan 23</span>
+                        <span class="text-sm text-pack-dark/85"><strong>Polar Cubs</strong> at Jay and Webster.</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Topic 4: Arrow of Light (AOL) Crossover -->
+                  <div class="rounded-2xl bg-emerald-50/60 border border-emerald-200/70 p-5 space-y-2.5">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-9 h-9 rounded-xl bg-emerald-100 text-pack-green flex items-center justify-center text-lg flex-shrink-0">🏹</span>
+                      <h3 class="font-heading font-bold text-pack-navy text-base leading-snug">Arrow of Light (AOL) Crossover</h3>
+                    </div>
+                    <p class="text-sm text-pack-dark/80 leading-relaxed">
+                      We are finalizing plans at the <strong>First Church of Christ</strong> to celebrate our AOL scouts transitioning to the troop with food, desserts, and troop visits.
+                    </p>
+                  </div>
+
+                  <!-- Topic 5: How Parents Can Help -->
+                  <div class="rounded-2xl bg-orange-50/60 border border-orange-200/70 p-5 space-y-2.5">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-9 h-9 rounded-xl bg-orange-100 text-pack-orange flex items-center justify-center text-lg flex-shrink-0">🤝</span>
+                      <h3 class="font-heading font-bold text-pack-navy text-base leading-snug">How Parents Can Help</h3>
+                    </div>
+                    <ul class="text-sm text-pack-dark/80 space-y-1.5 list-disc list-inside leading-relaxed">
+                      <li>Keep an eye out for membership dues and rechartering updates from <strong>Elizabeth</strong>.</li>
+                      <li>Order your <strong>Pinewood Derby kits</strong> soon so you're ready for the big race!</li>
+                      <li>Check your email for <strong>member portal login credentials</strong>.</li>
+                    </ul>
+                  </div>
+
+                </div>
+
+                <!-- Sign-off Bar -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-pack-border/70 text-xs sm:text-sm text-pack-dark/75">
+                  <p class="font-medium">
+                    Thank you for all you do to support our Scouts! Reach out anytime with questions or volunteer ideas.
+                  </p>
+                  <a href="mailto:cspack170ct@gmail.com" class="inline-flex items-center gap-1.5 text-pack-navy hover:text-pack-orange font-bold whitespace-nowrap transition-colors">
+                    <span>Email Pack Leadership</span>
+                    <span>→</span>
+                  </a>
+                </div>
+              </div>
+            </details>
+
             <!-- Meeting Recap #1: November 2026 -->
-            <details open class="group">
-              <summary class="px-6 sm:px-8 py-5 hover:bg-pack-cream/50 transition-colors text-pack-navy font-heading font-bold text-base sm:text-lg select-none">
-                <span class="flex flex-wrap items-center gap-2.5 flex-1">
-                  <span>Committee Chair Corner: November 2026 Pack Meeting Recap</span>
-                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-sans font-bold bg-pack-gold/20 text-pack-dark border border-pack-gold/40">
-                    Meeting Date: Nov 8, 2026
+            <details class="group">
+              <summary class="px-6 sm:px-8 py-5 hover:bg-pack-cream/60 transition-colors text-pack-navy font-heading font-bold text-base sm:text-lg select-none">
+                <span class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 flex-1 min-w-0">
+                  <span class="flex flex-col gap-1 min-w-0">
+                    <span class="flex flex-wrap items-center gap-2">
+                      <span>Committee Chair Corner: November 2026 Pack Meeting Recap</span>
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-sans font-bold bg-pack-gold/20 text-pack-dark border border-pack-gold/40">
+                        Nov 8, 2026
+                      </span>
+                    </span>
+                    <span class="text-xs font-sans font-normal text-pack-dark/65">
+                      Pigeon Hill Hike &amp; Gazebo Decorating, 5,000 lbs Scouting for Food, Veterans Day Ceremonies &amp; Holiday Potluck
+                    </span>
+                  </span>
+                  <span class="inline-flex items-center gap-1 self-start sm:self-center flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-sans font-bold bg-pack-navy/5 group-hover:bg-pack-navy group-hover:text-white text-pack-navy border border-pack-navy/15 transition-colors">
+                    <span class="recap-label-closed">Read Recap</span>
+                    <span class="recap-label-open">Hide Recap</span>
                   </span>
                 </span>
               </summary>
@@ -2398,9 +2564,41 @@
       }
     }
 
+    // ---- Committee Corner Expand/Collapse All (Invoker Commands + click fallback per accordion guidance) ----
+    function initCommitteeAccordion() {
+      const accordion = document.getElementById('committee-accordion');
+      const toggleBtn = document.getElementById('committee-toggle-all-btn');
+      if (!accordion || !toggleBtn) return;
+
+      const toggleAll = () => {
+        const expand = toggleBtn.getAttribute('aria-expanded') !== 'true';
+        for (const details of accordion.querySelectorAll(':scope > details')) {
+          details.open = expand;
+        }
+        toggleBtn.setAttribute('aria-expanded', String(expand));
+      };
+
+      if (Object.hasOwn(HTMLButtonElement.prototype, 'commandForElement')) {
+        accordion.addEventListener('command', (event) => {
+          if (event.command === '--toggle-all') toggleAll();
+        });
+      } else {
+        toggleBtn.addEventListener('click', toggleAll);
+      }
+
+      // Keep button aria-expanded synchronized when individual recaps are toggled
+      accordion.addEventListener('toggle', (event) => {
+        if (!event.target.matches('#committee-accordion > details')) return;
+        const items = accordion.querySelectorAll(':scope > details');
+        const allOpen = Array.prototype.every.call(items, d => d.open);
+        toggleBtn.setAttribute('aria-expanded', String(allOpen));
+      }, { capture: true });
+    }
+
     // Initialize state on page load
     document.addEventListener('DOMContentLoaded', () => {
       checkPortalAuth();
+      initCommitteeAccordion();
       initTreasuryTabs();
       if (window.location.hash === '#payments-derby') {
         setTimeout(() => openPaymentModal('Pinewood Derby', 5), 250);
